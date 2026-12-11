@@ -1,187 +1,152 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <!-- تحديد ترميز اللغة العربية -->
-    <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>معرض الفصول الرقمية | 6 فصول — 48 مشروعاً</title>
 
-    <!-- جعل الموقع متجاوبًا مع الجوال والآيباد والحاسب -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- الخطوط العربية: عدّلي الروابط أو أضيفي خطوطاً محلية حسب الحاجة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
 
-    <!-- عنوان الموقع الذي يظهر في تبويب المتصفح -->
-    <title>DIGITAL WORLD | عالم الإبداع الرقمي</title>
-
-    <!-- ربط ملف التنسيق CSS بصفحة HTML -->
-    <link rel="stylesheet" href="style.css">
+  <!-- ملف التنسيق الخارجي: ضعي كود CSS في ملف باسم styles.css بنفس المجلد -->
+  <link rel="stylesheet" href="./styles.css" />
 </head>
-
 <body>
+  <!-- =========================================================
+       [1] الترويسة العلوية: لتعديل العنوان الرئيسي والوصف وأزرار التصدير
+       ========================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <span class="site-badge">معرض الفصول الرقمية • 6 فصول × 8 مشاريع</span>
+        <div class="header-actions">
+          <button type="button" id="exportJsonBtn" class="btn btn-secondary">تصدير JSON</button>
+          <button type="button" id="resetAllImagesBtn" class="btn btn-outline-light">استعادة صور GitHub</button>
+        </div>
+      </div>
 
-  <!-- الشريط العلوي -->
-  <header class="topbar">
+      <!-- العنوان الرئيسي للمعرض -->
+      <h1 id="mainTitle">معرض مشاريع طالبات الفصول الستة</h1>
+      <!-- الوصف التعريفي أسفل العنوان -->
+      <p id="mainSubtitle" class="site-subtitle">
+        اختاري فصلاً دراسياً من الصفحة الأولى لاستعراض مشاريعه الثمانية، مع إمكانية البحث وتحديث صور المشاريع وحفظ التعديلات تلقائياً.
+      </p>
 
-    <div class="logo">
-      DIGITAL <span>WORLD</span>
+      <!-- إحصائيات سريعة -->
+      <div class="stats-row" aria-label="إحصائيات المعرض">
+        <div class="stat-card">
+          <strong class="stat-value">6</strong>
+          <span class="stat-label">فصول / أيام عرض</span>
+        </div>
+        <div class="stat-card">
+          <strong class="stat-value">8</strong>
+          <span class="stat-label">مشاريع لكل فصل</span>
+        </div>
+        <div class="stat-card">
+          <strong class="stat-value">48</strong>
+          <span class="stat-label">إجمالي المشاريع</span>
+        </div>
+      </div>
     </div>
-
-<!-- لوحة إدارة المعلمة -->
-<section class="section admin-section" id="admin">
-
-  <h2>لوحة إدارة المعرض</h2>
-  <p>إدارة مشاريع الطالبات وتنظيم مشاركاتهن.</p>
-
-  <form id="projectForm" class="admin-form">
-
-    <label>رقم المشروع</label>
-    <input type="number" id="projectId"
-      min="1" max="50" required
-      placeholder="من 1 إلى 50">
-
-    <label>اسم المشروع</label>
-    <input type="text" id="projectName"
-      required placeholder="مثال: عالم الأحياء">
-
-    <label>أسماء الطالبات</label>
-    <input type="text" id="projectStudents"
-      required placeholder="أسماء المشاركات">
-
-    <label>وصف المشروع</label>
-    <textarea id="projectDescription"
-      required placeholder="اكتبي نبذة عن المشروع"></textarea>
-
-    <label>رابط المشروع الإلكتروني</label>
-    <input type="url" id="projectLink"
-      placeholder="https://example.com">
-
-    <label>رابط صورة المشروع</label>
-    <input type="url" id="projectImage"
-      placeholder="رابط صورة يبدأ بـ https://">
-
-    <label>يوم العرض</label>
-    <select id="projectDay" required>
-      <option value="1">اليوم الأول</option>
-      <option value="2">اليوم الثاني</option>
-      <option value="3">اليوم الثالث</option>
-      <option value="4">اليوم الرابع</option>
-      <option value="5">اليوم الخامس</option>
-      <option value="6">اليوم السادس</option>
-      <option value="7">اليوم السابع</option>
-      <option value="8">اليوم الثامن</option>
-      <option value="9">اليوم التاسع</option>
-    </select>
-
-    <label class="publish-label">
-      <input type="checkbox" id="projectPublished">
-      نشر المشروع للعرض
-    </label>
-
-    <button type="submit">حفظ المشروع</button>
-
-    <button type="button" id="resetForm">
-      تفريغ النموذج
-    </button>
-
-    <p id="adminMessage"></p>
-
-  </form>
-
-</section>
-
-    <nav>
-      <a href="#home">الرئيسية</a>
-      <a href="#projects">المشاريع</a>
-      <a href="#about">عن المعرض</a>
-    </nav>
-
   </header>
 
-  <!-- الواجهة الرئيسية -->
-  <section class="hero" id="home">
+  <!-- =========================================================
+       [2] المحتوى الرئيسي: يبدّل JavaScript بين صفحة الفصول وصفحة الفصل
+       ========================================================= -->
+  <main class="container main-content">
+    <!-- الصفحة الأولى: عرض بطاقات الفصول الستة -->
+    <section id="classesView" class="view-section" aria-label="صفحة الفصول الدراسية">
+      <div class="section-head">
+        <h2>الفصول الدراسية</h2>
+        <p>اضغطي على أي فصل للانتقال إلى صفحته الخاصة ومشاهدة مشاريعه الثمانية.</p>
+      </div>
+      <!-- يملؤها JavaScript ببطاقات الفصول الستة -->
+      <div id="classesGrid" class="classes-grid"></div>
+    </section>
 
-    <p>مرحباً بكم في معرض الإبداع الرقمي</p>
+    <!-- صفحة الفصل المختار: عرض 8 مشاريع خاصة بالفصل -->
+    <section id="classDetailView" class="view-section hidden" aria-label="صفحة مشاريع الفصل">
+      <div class="class-toolbar">
+        <button type="button" id="backToClassesBtn" class="btn btn-primary">← العودة إلى الفصول</button>
+        <!-- أزرار تنقل سريع بين الفصول الستة يملؤها JavaScript -->
+        <nav id="quickClassNav" class="quick-class-nav" aria-label="تنقل سريع بين الفصول"></nav>
+      </div>
 
-    <h1>DIGITAL WORLD</h1>
+      <div class="class-banner">
+        <div>
+          <span id="activeClassDay" class="day-pill"></span>
+          <h2 id="activeClassTitle"></h2>
+          <p id="activeClassFocus" class="muted-text"></p>
+        </div>
+        <div class="search-box">
+          <label for="classSearchInput" class="sr-only">بحث داخل مشاريع الفصل</label>
+          <input
+            type="search"
+            id="classSearchInput"
+            class="search-input"
+            placeholder="ابحثي باسم المشروع أو الطالبة أو الأداة..."
+          />
+        </div>
+      </div>
 
-    <h2>عالم الإبداع الرقمي</h2>
+      <!-- يملؤها JavaScript بمشاريع الفصل الثمانية -->
+      <div id="projectsGrid" class="projects-grid"></div>
+    </section>
+  </main>
 
-    <p>
-      50 مشروعاً رقمياً.. 50 فكرة ملهمة..
-      وإبداع لا يتوقف
-    </p>
+  <!-- =========================================================
+       [3] نافذة تعديل الصورة والمعاينة (Modal)
+       ========================================================= -->
+  <div id="imageModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span id="modalProjectMeta" class="meta-tag"></span>
+          <h3 id="modalHeading">تحديث صورة المشروع</h3>
+        </div>
+        <button type="button" id="closeModalBtn" class="icon-btn" aria-label="إغلاق النافذة">✕</button>
+      </div>
 
-    <a href="#projects" class="primary-btn">
-      اكتشفوا المشاريع
-    </a>
+      <div class="modal-body">
+        <div class="preview-frame">
+          <img id="modalPreviewImg" src="" alt="معاينة صورة المشروع" />
+        </div>
 
-  </section>
+        <!-- خيار 1: رفع صورة من الجهاز وتخزينها محلياً -->
+        <div class="form-group">
+          <label for="uploadImageInput" class="form-label">اختيار صورة من الجهاز (تُحفظ تلقائياً في المتصفح):</label>
+          <input type="file" id="uploadImageInput" accept="image/*" class="form-input" />
+        </div>
 
-  <!-- قسم المشاريع -->
-  <section class="section" id="projects">
+        <!-- خيار 2: إدخال مسار نسبي أو رابط صورة موجود في GitHub -->
+        <div class="form-group">
+          <label for="githubImageInput" class="form-label">أو مسار / رابط صورة في GitHub (مثال: ./projects/class-1/p1.png):</label>
+          <input type="text" id="githubImageInput" class="form-input" dir="ltr" placeholder="./projects/class-1/p1.png" />
+        </div>
+      </div>
 
-    <h2>مشاريع طالباتنا المبدعات</h2>
-
-    <p>
-      من الفكرة إلى الإبداع الرقمي
-    </p>
-
-    <div class="projects-grid">
-
-      <article class="project-card">
-        <img class="project-image"
-          src="https://placehold.co/600x400/33245a/ffffff?text=Project+1"
-          alt="المشروع الأول">
-
-        <h3>المشروع الأول</h3>
-        <p>مساحة لعرض وصف المشروع وفكرته.</p>
-      </article>
-
-      <article class="project-card">
-        <img class="project-image"
-          src="https://placehold.co/600x400/257e85/ffffff?text=Project+2"
-          alt="المشروع الثاني">
-
-        <h3>المشروع الثاني</h3>
-        <p>مساحة لعرض وصف المشروع وفكرته.</p>
-      </article>
-
-      <article class="project-card">
-        <img class="project-image"
-          src="https://placehold.co/600x400/604a91/ffffff?text=Project+3"
-          alt="المشروع الثالث">
-
-        <h3>المشروع الثالث</h3>
-        <p>مساحة لعرض وصف المشروع وفكرته.</p>
-      </article>
-
+      <div class="modal-footer">
+        <button type="button" id="restoreSingleImageBtn" class="btn btn-secondary">استعادة صورة GitHub الأصلية</button>
+        <button type="button" id="saveImageBtn" class="btn btn-primary">حفظ الصورة</button>
+      </div>
     </div>
+  </div>
 
-  </section>
-
-  <!-- عن المعرض -->
-  <section class="section" id="about">
-
-    <h2>عن DIGITAL WORLD</h2>
-
-    <p>
-      معرض رقمي يحتفي بإبداعات الطالبات،
-      ويحوّل الأفكار التعليمية إلى مشاريع
-      ومواقع إلكترونية مبتكرة.
-    </p>
-
-  </section>
-
-  <!-- التذييل -->
-  <footer>
-
-    <p>
-      كل مشروع حكاية إبداع،
-      وكل مبدعة تصنع المستقبل.
-    </p>
-
-    <p>© DIGITAL WORLD 2026</p>
-
+  <!-- =========================================================
+       [4] التذييل: عدّلي حقوق المعرض أو ملاحظات النشر هنا
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <p id="footerText">معرض الفصول الرقمية — 6 فصول × 8 مشاريع (48 مشروعاً) • جاهز للنشر على GitHub Pages</p>
+    </div>
   </footer>
-  <script src="script.js"></script>
 
+  <!-- ملف البرمجة الخارجي: ضعي كود JavaScript في ملف باسم app.js بنفس المجلد -->
+  <script src="./app.js" defer></script>
 </body>
 </html>
