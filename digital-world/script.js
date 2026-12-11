@@ -1,293 +1,385 @@
+/* =========================================================
+   [1] إعدادات الفصول والأيام (6 فصول × 8 مشاريع = 48 مشروعاً)
+   عدّلي أسماء الفصول أو الأيام المرتبطة بها أو المجالات من هنا
+   ========================================================= */
+const CLASSES_CONFIG = [
+  { id: "class-1", dayLabel: "اليوم الأول", name: "الفصل الأول (1/1)", focus: "تصميم الويب والواجهات" },
+  { id: "class-2", dayLabel: "اليوم الثاني", name: "الفصل الثاني (1/2)", focus: "البرمجة والتطبيقات التفاعلية" },
+  { id: "class-3", dayLabel: "اليوم الثالث", name: "الفصل الثالث (1/3)", focus: "الروبوتات والمنطق الرقمي" },
+  { id: "class-4", dayLabel: "اليوم الرابع", name: "الفصل الرابع (1/4)", focus: "البيانات والمحاكاة" },
+  { id: "class-5", dayLabel: "اليوم الخامس", name: "الفصل الخامس (1/5)", focus: "التصميم الرقمي والوسائط" },
+  { id: "class-6", dayLabel: "اليوم السادس", name: "الفصل السادس (1/6)", focus: "الحلول المدرسية والابتكار" }
+];
 
-/* =====================================
-   DIGITAL WORLD
-   إدارة المشاريع وحفظها
-===================================== */
+const SAMPLE_TITLES = [
+  "بوابة الدوائر المنطقية التفاعلية",
+  "مفكرة المهام المدرسية الذكية",
+  "دليل السلامة الرقمية للطالبات",
+  "حاسبة المعدل والخطط الدراسية",
+  "معرض الهوية البصرية المدرسية",
+  "لعبة تعليمية للمفردات والتهجئة",
+  "لوحة متابعة الأنشطة الصفية",
+  "محاكاة التجارب العلمية البسيطة"
+];
 
-const TOTAL_PROJECTS = 50;
-const STORAGE_KEY = "digitalWorldProjects";
+const SAMPLE_TOOLS = [
+  "HTML / CSS / JS",
+  "MIT App Inventor",
+  "Tinkercad",
+  "SPIKE Prime",
+  "Canva & Web",
+  "محاكاة تفاعلية"
+];
 
-// إنشاء 50 مشروعاً افتراضياً
-const defaultProjects = Array.from(
-  { length: TOTAL_PROJECTS },
-  (_, index) => {
-    const number = index + 1;
-
+/* =========================================================
+   [2] بيانات المشاريع الـ 48 ومسارات صور GitHub الافتراضية
+   عدّلي عناوين المشاريع، أسماء الطالبات، الروابط، ومسارات الصور هنا
+   مثال مسار صورة في GitHub: "./projects/class-1/p1.png"
+   ========================================================= */
+const PROJECTS_DATA = CLASSES_CONFIG.flatMap((cls, cIdx) =>
+  Array.from({ length: 8 }, (_, pIdx) => {
+    const projectNumber = cIdx * 8 + pIdx + 1;
+    const slotInClass = pIdx + 1;
     return {
-      id: number,
-      name: `المشروع رقم ${number}`,
-      students: "أسماء الطالبات",
-      description: "وصف المشروع",
-      link: "",
-      image: "",
-      day: Math.min(9, Math.ceil(number / 6)),
-      published: false
+      id: `proj-${projectNumber}`,
+      number: projectNumber,
+      slotInClass,
+      classId: cls.id,
+      className: cls.name,
+      dayLabel: cls.dayLabel,
+      title: `${SAMPLE_TITLES[pIdx % SAMPLE_TITLES.length]} (${slotInClass})`,
+      student: `طالبة ${projectNumber} — ${cls.name}`,
+      description: `مشروع تطبيقي ضمن ${cls.dayLabel} (${cls.name}) يركز على ${cls.focus}.`,
+      tool: SAMPLE_TOOLS[(cIdx + pIdx) % SAMPLE_TOOLS.length],
+      // مسار نسبي افتراضي لصورة المشروع داخل مستودع GitHub
+      githubImage: `./projects/${cls.id}/p${slotInClass}.png`,
+      // رابط فتح المشروع
+      url: `./projects/${cls.id}/p${slotInClass}/index.html`
     };
-  }
+  })
 );
 
-// تحميل المشاريع المحفوظة
-function loadProjects() {
+/* =========================================================
+   [3] تخزين التعديلات وحفظ الصور لبقائها بعد إعادة التحميل
+   يستخدم localStorage لحفظ مسارات الصور والصور المرفوعة (DataURL)
+   ========================================================= */
+const STORAGE_IMAGES_KEY = "digital_gallery_custom_images_v1";
+
+let customImages = loadCustomImages();
+let activeView = "classes"; // "classes" أو "detail"
+let selectedClassId = null;
+let searchQuery = "";
+let editingProjectId = null;
+let pendingImageValue = "";
+
+function loadCustomImages() {
   try {
-    const saved = JSON.parse(
-      localStorage.getItem(STORAGE_KEY)
-    );
-
-    if (!Array.isArray(saved)) {
-      return defaultProjects;
-    }
-
-    return defaultProjects.map(original => {
-      return saved.find(item => item.id === original.id)
-        || original;
-    });
-
-  } catch (error) {
-    return defaultProjects;
+    return JSON.parse(localStorage.getItem(STORAGE_IMAGES_KEY) || "{}");
+  } catch {
+    return {};
   }
 }
 
-let projects = loadProjects();
-let selectedDay = 1;
-
-// عناصر الصفحة
-const projectsGrid = document.querySelector(".projects-grid");
-const projectsSection = document.querySelector("#projects");
-const form = document.querySelector("#projectForm");
-
-// إنشاء شريط الأيام
-const dayNavigation = document.createElement("div");
-dayNavigation.className = "day-navigation";
-
-const dayTitle = document.createElement("p");
-dayTitle.id = "dayTitle";
-
-// وضع شريط الأيام في الصفحة
-projectsSection.insertBefore(dayNavigation, projectsGrid);
-projectsSection.insertBefore(dayTitle, projectsGrid);
-
-// حفظ المشاريع
-function saveProjects() {
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(projects)
-  );
-}
-
-// إنشاء أزرار الأيام
-function createDayButtons() {
-  dayNavigation.innerHTML = "";
-
-  for (let day = 1; day <= 9; day++) {
-    const button = document.createElement("button");
-
-    button.textContent = `اليوم ${day}`;
-
-    if (day === selectedDay) {
-      button.classList.add("active");
-    }
-
-    button.addEventListener("click", () => {
-      selectedDay = day;
-      displayProjects();
-    });
-
-    dayNavigation.appendChild(button);
-  }
-}
-
-// التحقق من الرابط
-function safeUrl(value) {
-  if (!value) return "";
-
+function saveCustomImages() {
   try {
-    const url = new URL(value);
-
-    if (
-      url.protocol === "https:" ||
-      url.protocol === "http:"
-    ) {
-      return url.href;
-    }
-
-  } catch (error) {
-    return "";
+    localStorage.setItem(STORAGE_IMAGES_KEY, JSON.stringify(customImages));
+  } catch {
+    alert("تعذّر حفظ الصورة في المتصفح لأن حجمها كبير؛ يُفضّل استخدام مسار صورة من GitHub أو صورة أخف حجماً.");
   }
-
-  return "";
 }
 
-// إنشاء بطاقة المشروع
-function createProjectCard(project) {
-  const card = document.createElement("article");
-  card.className = "project-card";
-
-  const imageBox = document.createElement("div");
-  imageBox.className = "project-image";
-
-  const imageUrl = safeUrl(project.image);
-
-  if (imageUrl) {
-    const image = document.createElement("img");
-    image.src = imageUrl;
-    image.alt = project.name;
-    imageBox.appendChild(image);
-  } else {
-    imageBox.textContent = "💻";
-  }
-
-  const info = document.createElement("div");
-  info.className = "project-info";
-
-  const number = document.createElement("small");
-  number.textContent = `مشروع رقم ${project.id}`;
-
-  const title = document.createElement("h3");
-  title.textContent = project.name;
-
-  const description = document.createElement("p");
-  description.textContent = project.description;
-
-  const students = document.createElement("p");
-  students.textContent = `إعداد: ${project.students}`;
-
-  info.append(number, title, description, students);
-
-  const actions = document.createElement("div");
-  actions.className = "project-actions";
-
-  const link = safeUrl(project.link);
-
-  if (link) {
-    const button = document.createElement("a");
-    button.className = "view-btn";
-    button.href = link;
-    button.target = "_blank";
-    button.rel = "noopener noreferrer";
-    button.textContent = "مشاهدة المشروع";
-    actions.appendChild(button);
-  }
-
-  info.appendChild(actions);
-  card.append(imageBox, info);
-
-  return card;
+// صورة بديلة SVG تلقائية إذا لم يُعثر على ملف الصورة محلياً
+function createFallbackSvg(title, classLabel) {
+  const safeTitle = String(title).slice(0, 28).replace(/[<>&"]/g, "");
+  const safeClass = String(classLabel).replace(/[<>&"]/g, "");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#4c2a85"/>
+        <stop offset="100%" stop-color="#2b8a88"/>
+      </linearGradient>
+    </defs>
+    <rect width="640" height="400" fill="url(#bg)"/>
+    <rect x="28" y="28" width="584" height="344" rx="18" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)"/>
+    <text x="320" y="155" text-anchor="middle" fill="#ffffff" font-family="Tahoma, Arial, sans-serif" font-size="24" font-weight="bold">${safeClass}</text>
+    <text x="320" y="205" text-anchor="middle" fill="#ffffff" font-family="Tahoma, Arial, sans-serif" font-size="22">${safeTitle}</text>
+    <text x="320" y="255" text-anchor="middle" fill="#e6f5f4" font-family="Tahoma, Arial, sans-serif" font-size="16">صورة المشروع (قابلة للتعديل من زر تغيير الصورة)</text>
+  </svg>`;
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 }
 
-// عرض مشاريع اليوم المختار
-function displayProjects() {
-  projectsGrid.innerHTML = "";
-
-  const dayProjects = projects.filter(project =>
-    project.day === selectedDay &&
-    project.published === true
-  );
-
-  const maximum = selectedDay === 9 ? 2 : 6;
-
-  dayTitle.textContent =
-    `مشاريع اليوم ${selectedDay} (${dayProjects.length} من ${maximum})`;
-
-  if (dayProjects.length === 0) {
-    const message = document.createElement("p");
-    message.textContent = "لا توجد مشاريع منشورة لهذا اليوم حتى الآن.";
-    projectsGrid.appendChild(message);
-  } else {
-    dayProjects.forEach(project => {
-      projectsGrid.appendChild(
-        createProjectCard(project)
-      );
-    });
-  }
-
-  createDayButtons();
+function getEffectiveImage(project) {
+  return customImages[project.id] || project.githubImage;
 }
 
-// حفظ المشروع من النموذج
-form.addEventListener("submit", function(event) {
-  event.preventDefault();
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
-  const id = Number(
-    document.querySelector("#projectId").value
-  );
+/* =========================================================
+   [4] عناصر الواجهة والتنقل بين صفحة الفصول وصفحة الفصل
+   ========================================================= */
+const classesViewEl = document.getElementById("classesView");
+const classDetailViewEl = document.getElementById("classDetailView");
+const classesGridEl = document.getElementById("classesGrid");
+const quickClassNavEl = document.getElementById("quickClassNav");
+const projectsGridEl = document.getElementById("projectsGrid");
+const classSearchInputEl = document.getElementById("classSearchInput");
 
-  const name = document.querySelector("#projectName").value.trim();
-  const students = document.querySelector("#projectStudents").value.trim();
-  const description = document.querySelector("#projectDescription").value.trim();
-  const linkInput = document.querySelector("#projectLink").value.trim();
-  const imageInput = document.querySelector("#projectImage").value.trim();
-  const day = Number(document.querySelector("#projectDay").value);
-  const published = document.querySelector("#projectPublished").checked;
-
-  const message = document.querySelector("#adminMessage");
-
-  if (!Number.isInteger(id) || id < 1 || id > 50) {
-    message.textContent = "اختاري رقم مشروع من 1 إلى 50.";
-    return;
+function openClassesView() {
+  activeView = "classes";
+  selectedClassId = null;
+  searchQuery = "";
+  classSearchInputEl.value = "";
+  classesViewEl.classList.remove("hidden");
+  classDetailViewEl.classList.add("hidden");
+  if (window.location.hash) {
+    history.replaceState(null, "", window.location.pathname + window.location.search);
   }
+  renderClassesView();
+}
 
-  if (!name || !students || !description) {
-    message.textContent = "يرجى تعبئة الاسم والطالبات والوصف.";
-    return;
-  }
+function openClassDetail(classId) {
+  const cls = CLASSES_CONFIG.find(c => c.id === classId);
+  if (!cls) return;
+  activeView = "detail";
+  selectedClassId = cls.id;
+  searchQuery = "";
+  classSearchInputEl.value = "";
+  classesViewEl.classList.add("hidden");
+  classDetailViewEl.classList.remove("hidden");
+  history.replaceState(null, "", `#${cls.id}`);
+  renderClassDetailView();
+}
 
-  if (linkInput && !safeUrl(linkInput)) {
-    message.textContent = "رابط المشروع غير صحيح.";
-    return;
-  }
+function renderClassesView() {
+  classesGridEl.innerHTML = CLASSES_CONFIG.map(cls => {
+    const count = PROJECTS_DATA.filter(p => p.classId === cls.id).length;
+    return `
+      <article class="class-card">
+        <div>
+          <div class="class-card-top">
+            <span class="day-pill">${escapeHtml(cls.dayLabel)}</span>
+            <span class="count-pill">${count} مشاريع</span>
+          </div>
+          <h3>${escapeHtml(cls.name)}</h3>
+          <p class="muted-text">المسار: ${escapeHtml(cls.focus)}</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-open-class="${cls.id}">
+          استعراض مشاريع الفصل (${count})
+        </button>
+      </article>
+    `;
+  }).join("");
+}
 
-  if (imageInput && !safeUrl(imageInput)) {
-    message.textContent = "رابط الصورة غير صحيح.";
-    return;
-  }
+function renderQuickNav() {
+  quickClassNavEl.innerHTML = CLASSES_CONFIG.map(cls => {
+    const isActive = cls.id === selectedClassId ? "active" : "";
+    return `<button type="button" class="quick-nav-btn ${isActive}" data-open-class="${cls.id}">${escapeHtml(cls.name)}</button>`;
+  }).join("");
+}
 
-  const maximum = day === 9 ? 2 : 6;
+function renderClassDetailView() {
+  const cls = CLASSES_CONFIG.find(c => c.id === selectedClassId);
+  if (!cls) return;
 
-  const projectsInDay = projects.filter(project =>
-    project.day === day &&
-    project.published === true &&
-    project.id !== id
-  );
+  renderQuickNav();
+  document.getElementById("activeClassDay").textContent = cls.dayLabel;
+  document.getElementById("activeClassTitle").textContent = cls.name;
+  document.getElementById("activeClassFocus").textContent = `المسار: ${cls.focus} — يعرض 8 مشاريع خاصة بهذا الفصل`;
 
-  if (published && projectsInDay.length >= maximum) {
-    message.textContent =
-      `هذا اليوم مكتمل. الحد الأقصى ${maximum} مشاريع.`;
-    return;
-  }
-
-  const project = {
-    id,
-    name,
-    students,
-    description,
-    link: safeUrl(linkInput),
-    image: safeUrl(imageInput),
-    day,
-    published
-  };
-
-  projects = projects.map(oldProject =>
-    oldProject.id === id ? project : oldProject
-  );
-
-  saveProjects();
-
-  selectedDay = day;
-  displayProjects();
-
-  message.textContent = published
-    ? "تم حفظ المشروع ونشره على هذا المتصفح."
-    : "تم حفظ المشروع كمسودة على هذا المتصفح.";
-
-  form.reset();
-});
-
-// تفريغ النموذج
-document.querySelector("#resetForm")
-  .addEventListener("click", function() {
-    form.reset();
-    document.querySelector("#adminMessage").textContent = "";
+  const q = searchQuery.trim().toLowerCase();
+  const classProjects = PROJECTS_DATA.filter(p => {
+    const sameClass = p.classId === cls.id;
+    const matchesSearch =
+      !q ||
+      p.title.toLowerCase().includes(q) ||
+      p.student.toLowerCase().includes(q) ||
+      p.tool.toLowerCase().includes(q) ||
+      p.description.toLowerCase().includes(q);
+    return sameClass && matchesSearch;
   });
 
-// تشغيل الموقع
-displayProjects();
+  if (classProjects.length === 0) {
+    projectsGridEl.innerHTML = `
+      <div class="class-banner" style="grid-column: 1 / -1;">
+        <p class="muted-text">لا توجد مشاريع مطابقة للبحث الحالي داخل هذا الفصل.</p>
+      </div>
+    `;
+    return;
+  }
+
+  projectsGridEl.innerHTML = classProjects.map(proj => {
+    const imgSrc = getEffectiveImage(proj);
+    const fallbackSrc = createFallbackSvg(proj.title, proj.className);
+    return `
+      <article class="project-card">
+        <div class="project-thumb-wrap">
+          <img
+            src="${escapeHtml(imgSrc)}"
+            alt="${escapeHtml(proj.title)}"
+            data-fallback="${escapeHtml(fallbackSrc)}"
+            onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}"
+          />
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span>مشروع #${proj.number}</span>
+            <span>${escapeHtml(proj.tool)}</span>
+          </div>
+          <h3 class="project-title">${escapeHtml(proj.title)}</h3>
+          <div class="student-name">${escapeHtml(proj.student)}</div>
+          <p class="project-desc">${escapeHtml(proj.description)}</p>
+          <div class="project-actions">
+            <button type="button" class="btn btn-soft" data-edit-img="${proj.id}">تغيير الصورة</button>
+            <a href="${escapeHtml(proj.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">فتح المشروع</a>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+/* =========================================================
+   [5] نافذة تعديل الصورة وحفظها وتصدير JSON
+   ========================================================= */
+const imageModalEl = document.getElementById("imageModal");
+const modalPreviewImgEl = document.getElementById("modalPreviewImg");
+const uploadImageInputEl = document.getElementById("uploadImageInput");
+const githubImageInputEl = document.getElementById("githubImageInput");
+
+function openImageModal(projectId) {
+  const proj = PROJECTS_DATA.find(p => p.id === projectId);
+  if (!proj) return;
+
+  editingProjectId = proj.id;
+  const currentImg = getEffectiveImage(proj);
+  pendingImageValue = currentImg;
+
+  document.getElementById("modalProjectMeta").textContent = `${proj.className} • ${proj.dayLabel} • مشروع #${proj.number}`;
+  document.getElementById("modalHeading").textContent = `تحديث صورة: ${proj.title}`;
+  uploadImageInputEl.value = "";
+  githubImageInputEl.value = customImages[proj.id] && !customImages[proj.id].startsWith("data:")
+    ? customImages[proj.id]
+    : proj.githubImage;
+
+  const fallbackSrc = createFallbackSvg(proj.title, proj.className);
+  modalPreviewImgEl.dataset.fallback = fallbackSrc;
+  modalPreviewImgEl.onerror = () => {
+    if (modalPreviewImgEl.src !== fallbackSrc) modalPreviewImgEl.src = fallbackSrc;
+  };
+  modalPreviewImgEl.src = currentImg;
+
+  imageModalEl.classList.remove("hidden");
+}
+
+function closeImageModal() {
+  imageModalEl.classList.add("hidden");
+  editingProjectId = null;
+  pendingImageValue = "";
+}
+
+uploadImageInputEl.addEventListener("change", e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    pendingImageValue = String(reader.result || "");
+    modalPreviewImgEl.src = pendingImageValue;
+  };
+  reader.readAsDataURL(file);
+});
+
+githubImageInputEl.addEventListener("input", e => {
+  const val = e.target.value.trim();
+  if (val) {
+    pendingImageValue = val;
+    modalPreviewImgEl.src = val;
+  }
+});
+
+document.getElementById("saveImageBtn").addEventListener("click", () => {
+  if (!editingProjectId) return;
+  const typedPath = githubImageInputEl.value.trim();
+  const finalValue = pendingImageValue || typedPath;
+  if (!finalValue) return;
+
+  customImages[editingProjectId] = finalValue;
+  saveCustomImages();
+  closeImageModal();
+  if (activeView === "detail") renderClassDetailView();
+});
+
+document.getElementById("restoreSingleImageBtn").addEventListener("click", () => {
+  if (!editingProjectId) return;
+  delete customImages[editingProjectId];
+  saveCustomImages();
+  const proj = PROJECTS_DATA.find(p => p.id === editingProjectId);
+  if (proj) {
+    githubImageInputEl.value = proj.githubImage;
+    pendingImageValue = proj.githubImage;
+    modalPreviewImgEl.src = proj.githubImage;
+  }
+  if (activeView === "detail") renderClassDetailView();
+});
+
+document.getElementById("resetAllImagesBtn").addEventListener("click", () => {
+  customImages = {};
+  saveCustomImages();
+  if (activeView === "detail") renderClassDetailView();
+  alert("تمت استعادة جميع الصور الافتراضية من GitHub.");
+});
+
+document.getElementById("exportJsonBtn").addEventListener("click", () => {
+  const exported = PROJECTS_DATA.map(p => ({
+    ...p,
+    activeImage: getEffectiveImage(p)
+  }));
+  const blob = new Blob([JSON.stringify(exported, null, 2)], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "digital-classes-48-projects.json";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+// أحداث النقر والبحث
+document.addEventListener("click", e => {
+  const openClassBtn = e.target.closest("[data-open-class]");
+  if (openClassBtn) {
+    openClassDetail(openClassBtn.dataset.openClass);
+    return;
+  }
+
+  const editImgBtn = e.target.closest("[data-edit-img]");
+  if (editImgBtn) {
+    openImageModal(editImgBtn.dataset.editImg);
+  }
+});
+
+document.getElementById("backToClassesBtn").addEventListener("click", openClassesView);
+document.getElementById("closeModalBtn").addEventListener("click", closeImageModal);
+imageModalEl.addEventListener("click", e => {
+  if (e.target === imageModalEl) closeImageModal();
+});
+
+classSearchInputEl.addEventListener("input", e => {
+  searchQuery = e.target.value;
+  renderClassDetailView();
+});
+
+// تشغيل أولي مع دعم الهاش (#class-1 مثلاً)
+(function init() {
+  const hashId = window.location.hash.replace("#", "");
+  if (CLASSES_CONFIG.some(c => c.id === hashId)) {
+    openClassDetail(hashId);
+  } else {
+    renderClassesView();
+  }
+})();
