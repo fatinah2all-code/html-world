@@ -28,25 +28,29 @@ footer{text-align:center;padding:22px 12px;color:var(--muted);border-top:1px sol
 .preview{background:#fff;border:1px dashed #cfc4dc;border-radius:18px;padding:28px;text-align:center;min-height:230px;display:grid;place-items:center}
 .preview strong{display:block;color:var(--deep);font-size:1.25rem}
 @media(max-width:600px){.hero{padding:24px 0}.card{padding:16px}.section-title{align-items:flex-start;flex-direction:column}}
-/* =========================================
-   ملاحظة: كود ضبط الصور لجميع أحجام الشاشات
+/* =====================================
+   ضبط أحجام الصور في الموقع
    Responsive Images
-   يجعل الصور تتناسب تلقائيًا مع الجوال
-   والآيباد والكمبيوتر دون تشويه أبعادها.
-   ========================================= */
+   ===================================== */
 
 img {
-    max-width: 100%;
-    height: auto;
     display: block;
+    width: auto;
+    max-width: 90%;
+    max-height: 350px;
+    height: auto;
     object-fit: contain;
-    margin: 10px auto;
+    margin: 15px auto;
 }
 
-/* ضبط صور المشاريع والبطاقات */
-.card img,
-.project img {
-    width: 100%;
+/* تصغير شعار الموقع */
+.logo {
+    width: 180px;
+    max-width: 60%;
+    max-height: 180px;
+    height: auto;
+    object-fit: contain;
+}
     height: auto;
     object-fit: contain;
 }
