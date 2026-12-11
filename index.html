@@ -62,6 +62,15 @@
       min-height: 76px;
       resize: vertical;
     }
+    .export-tip {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 0.88rem;
+      color: #ffffff;
+    }
   </style>
 </head>
 <body>
@@ -78,14 +87,14 @@
         <div class="header-actions">
           <button type="button" id="teacherModeBtn" class="btn btn-outline-light">وضع المعلم</button>
           <button type="button" id="visitorModeBtn" class="btn btn-outline-light hidden">وضع الزائر</button>
-          <button type="button" id="exportJsonBtn" class="btn btn-outline-light hidden">تصدير JSON</button>
+          <button type="button" id="exportToGithubBtn" class="btn btn-outline-light hidden">تصدير إلى GitHub</button>
           <button type="button" id="resetLocalBtn" class="btn btn-outline-light hidden">استعادة الافتراضي</button>
         </div>
       </div>
 
       <h1>معرض مشاريع الطالبات الرقمي</h1>
       <p class="site-subtitle">
-        منصة عرض منظمة تضم 6 فصول دراسية بواقع 8 مشاريع لكل فصل (48 مشروعاً). الزائر يشاهد فقط، والمعلم يعدّل بسرعة وبدون تحقق.
+        منصة عرض منظمة تضم 6 فصول دراسية بواقع 8 مشاريع لكل فصل (48 مشروعاً). الزائر يشاهد فقط، والمعلم يعدّل بسرعة ويصدّر التحديث إلى GitHub.
       </p>
 
       <div class="stats-row">
@@ -101,6 +110,10 @@
           <span class="stat-value">48</span>
           <span class="stat-label">إجمالي المشاريع</span>
         </div>
+      </div>
+
+      <div id="teacherExportTip" class="export-tip hidden">
+        عند الانتهاء من تعديل الصور أو البيانات في وضع المعلم، اضغطي <strong>«تصدير إلى GitHub»</strong> لتحميل ملف <code>gallery-data.json</code> ثم ارفعيه/حدّثيه في مستودع GitHub ليظهر التغيير لجميع الزوار.
       </div>
     </div>
   </header>
@@ -207,8 +220,8 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = "digital_world_fast_state_v1";
-    const DATA_FILE = "gallery-data.json";
+    const STORAGE_KEY = "digital_world_teacher_state_v1";
+    const EXPORT_FILENAME = "gallery-data.json";
 
     const DEFAULT_CLASSES = [
       { id: "class-1", dayLabel: "اليوم الأول", name: "الفصل الأول (1/1)", focus: "تصميم الويب والواجهات", coverImage: "./images/class-1.png" },
@@ -270,8 +283,9 @@
     const modeBadge = document.getElementById("modeBadge");
     const teacherModeBtn = document.getElementById("teacherModeBtn");
     const visitorModeBtn = document.getElementById("visitorModeBtn");
-    const exportJsonBtn = document.getElementById("exportJsonBtn");
+    const exportToGithubBtn = document.getElementById("exportToGithubBtn");
     const resetLocalBtn = document.getElementById("resetLocalBtn");
+    const teacherExportTip = document.getElementById("teacherExportTip");
     const classesSubtitle = document.getElementById("classesSubtitle");
 
     const classesView = document.getElementById("classesView");
@@ -332,7 +346,7 @@
       }
 
       try {
-        const res = await fetch(`./${DATA_FILE}?t=${Date.now()}`, { cache: "no-store" });
+        const res = await fetch(`./${EXPORT_FILENAME}?t=${Date.now()}`, { cache: "no-store" });
         if (res.ok) {
           const d = await res.json();
           if (Array.isArray(d.classes) && Array.isArray(d.projects)) {
@@ -349,16 +363,18 @@
         modeBadge.className = "mode-pill mode-teacher";
         teacherModeBtn.classList.add("hidden");
         visitorModeBtn.classList.remove("hidden");
-        exportJsonBtn.classList.remove("hidden");
+        exportToGithubBtn.classList.remove("hidden");
         resetLocalBtn.classList.remove("hidden");
-        classesSubtitle.textContent = "اختاري فصلاً لاستعراض مشاريعه، أو اضغطي «تعديل» لتغيير الصورة والبيانات فوراً.";
+        teacherExportTip.classList.remove("hidden");
+        classesSubtitle.textContent = "اختاري فصلاً لاستعراض مشاريعه، أو اضغطي «تعديل» لتغيير الصورة والبيانات ثم «تصدير إلى GitHub».";
       } else {
         modeBadge.textContent = "وضع الزائر (مشاهدة فقط)";
         modeBadge.className = "mode-pill mode-visitor";
         teacherModeBtn.classList.remove("hidden");
         visitorModeBtn.classList.add("hidden");
-        exportJsonBtn.classList.add("hidden");
+        exportToGithubBtn.classList.add("hidden");
         resetLocalBtn.classList.add("hidden");
+        teacherExportTip.classList.add("hidden");
         classesSubtitle.textContent = "اختاري فصلاً لاستعراض مشاريعه الثمانية.";
       }
       render();
@@ -548,12 +564,12 @@
       render();
     });
 
-    exportJsonBtn.addEventListener("click", () => {
+    exportToGithubBtn.addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = DATA_FILE;
+      a.download = EXPORT_FILENAME;
       a.click();
       URL.revokeObjectURL(url);
     });
