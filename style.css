@@ -28,3 +28,19 @@ footer{text-align:center;padding:22px 12px;color:var(--muted);border-top:1px sol
 .preview{background:#fff;border:1px dashed #cfc4dc;border-radius:18px;padding:28px;text-align:center;min-height:230px;display:grid;place-items:center}
 .preview strong{display:block;color:var(--deep);font-size:1.25rem}
 @media(max-width:600px){.hero{padding:24px 0}.card{padding:16px}.section-title{align-items:flex-start;flex-direction:column}}
+/* ضبط جميع الصور لتناسب حجم الشاشة */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    margin: 10px auto;
+}
+
+/* ضبط الصور داخل البطاقات */
+.card img,
+.project img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
