@@ -1,5 +1,5 @@
 /* =========================================================
-   متغيرات الهوية البصرية والخطوط لمنصة DIGITAL WORLD
+   متغيرات الهوية البصرية والخطوط
    ========================================================= */
 :root {
   --bg-page: #faf8f5;
@@ -23,7 +23,7 @@
 }
 
 /* =========================================================
-   إعادة ضبط أساسية وضمان عدم وجود تمدد أفقي
+   إعادة ضبط أساسية ومنع التمدد الأفقي
    ========================================================= */
 *,
 *::before,
@@ -74,7 +74,6 @@ a {
   margin-inline: auto;
 }
 
-/* تنسيق النصوص والمسارات الإنجليزية */
 [dir="ltr"] {
   direction: ltr;
   text-align: left;
@@ -82,7 +81,7 @@ a {
 }
 
 /* =========================================================
-   الترويسة العلوية وصندوق ربط GitHub
+   الترويسة العلوية وشارات الوضع
    ========================================================= */
 .site-header {
   background: linear-gradient(135deg, var(--primary) 0%, #341c5e 55%, var(--accent) 100%);
@@ -100,6 +99,13 @@ a {
   margin-bottom: 18px;
 }
 
+.header-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
 .site-badge {
   display: inline-flex;
   align-items: center;
@@ -110,6 +116,27 @@ a {
   font-family: var(--font-heading);
   font-size: 0.85rem;
   font-weight: 700;
+}
+
+.mode-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.mode-visitor {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.mode-teacher {
+  background-color: var(--accent-soft);
+  color: var(--text-main);
 }
 
 .header-actions {
@@ -159,48 +186,14 @@ a {
   color: rgba(255, 255, 255, 0.9);
 }
 
-.github-sync-bar {
-  margin-top: 20px;
-  padding: 16px 18px;
-  border-radius: var(--radius-md);
-  background-color: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-}
-
-.github-sync-bar strong {
-  display: block;
-  font-family: var(--font-heading);
-  font-size: 0.98rem;
-}
-
-.github-sync-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.github-sync-grid input {
-  width: 100%;
-  padding: 9px 12px;
+.export-tip {
+  margin-top: 14px;
+  padding: 10px 14px;
   border-radius: var(--radius-sm);
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  background-color: #ffffff;
-  color: var(--text-main);
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-}
-
-.github-sync-grid input:focus {
-  outline: none;
-  border-color: var(--accent);
-}
-
-.sync-status {
-  margin-top: 10px;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--accent-soft);
+  color: #ffffff;
 }
 
 /* =========================================================
@@ -223,11 +216,6 @@ a {
 
 .btn:hover:not(:disabled) {
   transform: translateY(-1px);
-}
-
-.btn:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
 }
 
 .btn-primary {
@@ -269,7 +257,7 @@ a {
 }
 
 /* =========================================================
-   المحتوى الرئيسي وصفحة الفصول الستة مع الصور التمثيلية
+   المحتوى الرئيسي وصفحة الفصول الستة
    ========================================================= */
 .main-content {
   padding: 32px 0 48px;
@@ -344,7 +332,7 @@ a {
   padding: 5px 12px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.45);
-  background-color: rgba(30, 34, 53, 0.82);
+  background-color: rgba(30, 34, 53, 0.85);
   color: #ffffff;
   font-family: var(--font-body);
   font-size: 0.8rem;
@@ -394,7 +382,7 @@ a {
 }
 
 /* =========================================================
-   صفحة تفاصيل الفصل وبطاقات المشاريع الثمانية
+   صفحة تفاصيل الفصل وبطاقات المشاريع
    ========================================================= */
 .class-toolbar {
   display: flex;
@@ -546,7 +534,7 @@ a {
 }
 
 /* =========================================================
-   النافذة المنبثقة (Modal) والتذييل
+   النافذة المنبثقة والتذييل
    ========================================================= */
 .modal-backdrop {
   position: fixed;
@@ -619,16 +607,6 @@ a {
   object-fit: cover;
 }
 
-.sync-hint-box {
-  padding: 10px 12px;
-  border-radius: var(--radius-sm);
-  background-color: var(--accent-soft);
-  color: var(--text-main);
-  border: 1px solid rgba(43, 138, 136, 0.25);
-  font-size: 0.86rem;
-  margin-bottom: 14px;
-}
-
 .form-group {
   margin-bottom: 14px;
 }
@@ -647,6 +625,13 @@ a {
   border: 1.5px solid var(--silver-border);
   font-family: var(--font-body);
   font-size: 0.92rem;
+  color: var(--text-main);
+  background-color: #ffffff;
+}
+
+textarea.form-input {
+  min-height: 76px;
+  resize: vertical;
 }
 
 .modal-footer {
@@ -666,7 +651,7 @@ a {
 }
 
 /* =========================================================
-   التجاوب مع الشاشات المتوسطة والهواتف
+   التجاوب مع الشاشات
    ========================================================= */
 @media (max-width: 1024px) {
   .projects-grid {
