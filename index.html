@@ -1,161 +1,26 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DIGITAL WORLD — عالم الإبداع الرقمي</title>
+async function loadInitialState() {
+      // 1. محاولة جلب أحدث بيانات منشورة في المستودع أولاً لتصل للزائر
+      try {
+        const res = await fetch(`./${EXPORT_FILENAME}?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const d = await res.json();
+          if (Array.isArray(d.classes) && Array.isArray(d.projects)) {
+            state = d;
+            render();
+            return;
+          }
+        }
+      } catch {}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css" />
-</head>
-<body>
-
-  <!-- الترويسة -->
-  <header class="site-header">
-    <div class="container">
-      <div class="header-top">
-        <div class="header-badges">
-          <span class="site-badge">DIGITAL WORLD • عالم الإبداع الرقمي</span>
-          <span id="modeBadge" class="mode-pill mode-visitor">وضع الزائر (مشاهدة فقط)</span>
-        </div>
-
-        <div class="header-actions">
-          <button type="button" id="teacherModeBtn" class="btn btn-outline-light">وضع المعلم</button>
-          <button type="button" id="visitorModeBtn" class="btn btn-outline-light hidden">وضع الزائر</button>
-          <button type="button" id="exportJsonBtn" class="btn btn-outline-light hidden">تصدير gallery-data.json</button>
-          <button type="button" id="resetLocalBtn" class="btn btn-outline-light hidden">استعادة الافتراضي</button>
-        </div>
-      </div>
-
-      <h1>معرض مشاريع الطالبات الرقمي</h1>
-      <p class="site-subtitle">
-        منصة عرض منظمة تضم 6 فصول دراسية بواقع 8 مشاريع لكل فصل (48 مشروعاً). الزائر يشاهد فقط، والمعلم يعدّل بسرعة ويصدّر ملف البيانات ليصل للجميع.
-      </p>
-
-      <div class="stats-row">
-        <div class="stat-card">
-          <span class="stat-value">6</span>
-          <span class="stat-label">فصول دراسية</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value">8</span>
-          <span class="stat-label">مشاريع لكل فصل</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value">48</span>
-          <span class="stat-label">إجمالي المشاريع</span>
-        </div>
-      </div>
-
-      <div id="teacherExportTip" class="export-tip hidden">
-        عدّلي البيانات أو الصور في وضع المعلم، ثم اضغطي <strong>«تصدير gallery-data.json»</strong> وارفعي الملف في المجلد الرئيسي لمستودع GitHub ليصل التعديل لجميع الزوار.
-      </div>
-    </div>
-  </header>
-
-  <!-- المحتوى الرئيسي -->
-  <main class="container main-content">
-    <!-- صفحة الفصول الستة -->
-    <section id="classesView" class="view-section" aria-label="الفصول الدراسية">
-      <div class="section-head">
-        <h2>الفصول الدراسية</h2>
-        <p id="classesSubtitle">اختاري فصلاً لاستعراض مشاريعه الثمانية.</p>
-      </div>
-      <div id="classesGrid" class="classes-grid"></div>
-    </section>
-
-    <!-- صفحة الفصل المختار -->
-    <section id="classDetailView" class="view-section hidden" aria-label="مشاريع الفصل">
-      <div class="class-toolbar">
-        <button type="button" id="backToClassesBtn" class="btn btn-secondary">← العودة إلى الفصول</button>
-        <div id="quickClassNav" class="quick-class-nav"></div>
-      </div>
-
-      <div class="class-banner">
-        <div>
-          <span id="activeClassDay" class="day-pill"></span>
-          <h2 id="activeClassTitle"></h2>
-          <p id="activeClassFocus" class="muted-text"></p>
-        </div>
-        <div class="search-box">
-          <label for="classSearchInput" class="sr-only">بحث</label>
-          <input
-            type="search"
-            id="classSearchInput"
-            class="search-input"
-            placeholder="ابحثي باسم المشروع أو الطالبة أو الأداة..."
-          />
-        </div>
-      </div>
-
-      <div id="projectsGrid" class="projects-grid"></div>
-    </section>
-  </main>
-
-  <!-- نافذة تعديل سريعة للمعلم -->
-  <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div>
-          <span id="editModalMeta" class="meta-tag"></span>
-          <h3 id="editModalTitle">تعديل</h3>
-        </div>
-        <button type="button" id="closeEditModalBtn" class="icon-btn" aria-label="إغلاق">✕</button>
-      </div>
-
-      <div class="preview-frame">
-        <img id="editPreviewImg" src="" alt="معاينة الصورة" />
-      </div>
-
-      <div class="form-group">
-        <label for="editNameInput" class="form-label" id="editNameLabel">الاسم / العنوان</label>
-        <input type="text" id="editNameInput" class="form-input" />
-      </div>
-
-      <div class="form-group">
-        <label for="editSubInput" class="form-label" id="editSubLabel">المسار / اسم الطالبة</label>
-        <input type="text" id="editSubInput" class="form-input" />
-      </div>
-
-      <div id="projectExtraFields" class="hidden">
-        <div class="form-group">
-          <label for="editToolInput" class="form-label">الأداة</label>
-          <input type="text" id="editToolInput" class="form-input" />
-        </div>
-        <div class="form-group">
-          <label for="editUrlInput" class="form-label">رابط المشروع</label>
-          <input type="text" id="editUrlInput" class="form-input" dir="ltr" />
-        </div>
-        <div class="form-group">
-          <label for="editDescInput" class="form-label">وصف مختصر</label>
-          <textarea id="editDescInput" class="form-input"></textarea>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="editImageFileInput" class="form-label">اختيار صورة من الجهاز</label>
-        <input type="file" id="editImageFileInput" class="form-input" accept="image/*" />
-      </div>
-
-      <div class="form-group">
-        <label for="editImagePathInput" class="form-label">أو رابط / مسار صورة</label>
-        <input type="text" id="editImagePathInput" class="form-input" dir="ltr" />
-      </div>
-
-      <div class="modal-footer">
-        <button type="button" id="cancelEditModalBtn" class="btn btn-soft">إلغاء</button>
-        <button type="button" id="saveEditBtn" class="btn btn-primary">حفظ التعديل</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- التذييل -->
-  <footer class="site-footer">
-    <p>منصة DIGITAL WORLD — عالم الإبداع الرقمي</p>
-  </footer>
-
-  <script src="./app.js"></script>
-</body>
-</html>
+      // 2. إذا لم يوجد ملف gallery-data.json بعد على المستودع، نستخدم المحفوظ محلياً أو الافتراضي
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed.classes) && Array.isArray(parsed.projects)) {
+            state = parsed;
+          }
+        } catch {}
+      }
+      render();
+    }
