@@ -1,0 +1,194 @@
+
+/* ==================================
+   DIGITAL WORLD
+   ملف تنسيق وتصميم المعرض
+================================== */
+
+/* 1. لوحة التحكم بالألوان */
+:root {
+  --main-color: #21143d;
+  --secondary-color: #49316f;
+  --accent-color: #35d6c5;
+  --background-color: #f5f3fa;
+  --text-color: #ffffff;
+  --silver-color: #c6c6d2;
+
+  /* الخطوط والأحجام */
+  --main-font: Tahoma, Arial, sans-serif;
+  --title-size: 48px;
+  --text-size: 18px;
+
+  /* الزوايا والمسافات */
+  --box-radius: 22px;
+  --section-padding: 50px;
+}
+
+/* 2. إعدادات الصفحة */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--main-font);
+  direction: rtl;
+  background: var(--background-color);
+  color: var(--main-color);
+  line-height: 1.8;
+}
+
+/* 3. الواجهة الرئيسية */
+.hero {
+  min-height: 500px;
+  padding: var(--section-padding) 8%;
+  background:
+    radial-gradient(circle at top left, #604a91, transparent 45%),
+    linear-gradient(135deg, var(--main-color), var(--secondary-color));
+
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-radius: 0 0 var(--box-radius) var(--box-radius);
+}
+
+/* 4. العنوان الرئيسي */
+h1 {
+  font-size: var(--title-size);
+  color: var(--accent-color);
+  font-weight: 900;
+  margin-bottom: 20px;
+}
+
+/* 5. العناوين الفرعية */
+h2 {
+  color: var(--secondary-color);
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+/* 6. النصوص */
+p {
+  font-size: var(--text-size);
+  color: var(--silver-color);
+  margin-bottom: 15px;
+}
+
+/* 7. الأزرار */
+button,
+.primary-btn {
+  background: var(--accent-color);
+  color: var(--main-color);
+  border: none;
+  padding: 13px 28px;
+  border-radius: 30px;
+  font-family: var(--main-font);
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover,
+.primary-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px #35d6c555;
+}
+
+/* 8. الأقسام */
+.section {
+  padding: var(--section-padding) 7%;
+}
+
+/* 9. بطاقات المشاريع */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.project-card {
+  background: white;
+  border-radius: var(--box-radius);
+  overflow: hidden;
+  padding: 20px;
+  box-shadow: 0 5px 20px #21143d12;
+  transition: 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px #21143d20;
+}
+
+.project-card h3 {
+  color: var(--secondary-color);
+  margin-bottom: 10px;
+}
+
+/* 10. الصور */
+.project-image {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+/* 11. شريط التنقل */
+.topbar {
+  background: var(--main-color);
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+/* 12. التذييل */
+footer {
+  background: var(--main-color);
+  color: white;
+  text-align: center;
+  padding: 30px;
+}
+
+footer p {
+  color: var(--silver-color);
+}
+
+/* 13. توافق الجوال والآيباد */
+@media (max-width: 768px) {
+  :root {
+    --title-size: 34px;
+    --text-size: 16px;
+    --section-padding: 30px;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 400px;
+    padding: 35px 5%;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+}
