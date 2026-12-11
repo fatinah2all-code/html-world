@@ -105,3 +105,625 @@
         </div>
 
         <div class="header-actions">
+          <button type="button" id="teacherModeBtn" class="btn btn-outline-light">وضع المعلم</button>
+          <button type="button" id="visitorModeBtn" class="btn btn-outline-light hidden">وضع الزائر</button>
+          <button type="button" id="reloadFromGithubBtn" class="btn btn-outline-light">تحديث</button>
+        </div>
+      </div>
+
+      <h1>معرض مشاريع الطالبات الرقمي</h1>
+      <p class="site-subtitle">
+        منصة عرض منظمة تضم 6 فصول دراسية بواقع 8 مشاريع لكل فصل (48 مشروعاً). الزائر يشاهد فقط، والمعلم يعدّل ويحفظ مباشرة في GitHub لتظهر التعديلات للجميع.
+      </p>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-value">6</span>
+          <span class="stat-label">فصول دراسية</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">8</span>
+          <span class="stat-label">مشاريع لكل فصل</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">48</span>
+          <span class="stat-label">إجمالي المشاريع</span>
+        </div>
+      </div>
+
+      <!-- إعدادات الربط بـ GitHub (تُحفظ محلياً في المتصفح لتدخلينها مرة واحدة) -->
+      <div id="teacherGithubBar" class="github-sync-bar hidden">
+        <strong>ربط الحفظ في GitHub (يُحفظ تلقائياً على جهازك):</strong>
+        <div class="github-sync-grid">
+          <input type="text" id="ghOwnerInput" placeholder="اسم الحساب (Owner)" />
+          <input type="text" id="ghRepoInput" placeholder="اسم المستودع (Repository)" />
+          <input type="text" id="ghBranchInput" placeholder="الفرع (main)" value="main" />
+          <input type="password" id="ghTokenInput" placeholder="رمز الوصول (Token - Contents Read & Write)" />
+        </div>
+        <div id="ghSyncStatus" class="sync-status">جاهز للتعديل والحفظ في GitHub.</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="container main-content">
+    <!-- الصفحة الأولى: الفصول الستة -->
+    <section id="classesView" class="view-section" aria-label="الفصول الدراسية">
+      <div class="section-head">
+        <h2>الفصول الدراسية</h2>
+        <p id="classesSubtitle">اختاري فصلاً لاستعراض مشاريعه الثمانية.</p>
+      </div>
+      <div id="classesGrid" class="classes-grid"></div>
+    </section>
+
+    <!-- صفحة الفصل المختار -->
+    <section id="classDetailView" class="view-section hidden" aria-label="مشاريع الفصل">
+      <div class="class-toolbar">
+        <button type="button" id="backToClassesBtn" class="btn btn-secondary">← العودة إلى الفصول</button>
+        <div id="quickClassNav" class="quick-class-nav"></div>
+      </div>
+
+      <div class="class-banner">
+        <div>
+          <span id="activeClassDay" class="day-pill"></span>
+          <h2 id="activeClassTitle"></h2>
+          <p id="activeClassFocus" class="muted-text"></p>
+        </div>
+        <div class="search-box">
+          <label for="classSearchInput" class="sr-only">بحث</label>
+          <input
+            type="search"
+            id="classSearchInput"
+            class="search-input"
+            placeholder="ابحثي باسم المشروع أو الطالبة..."
+          />
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="projects-grid"></div>
+    </section>
+  </main>
+
+  <!-- نافذة تعديل سهلة للمعلم (فصل أو مشروع) -->
+  <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span id="editModalMeta" class="meta-tag"></span>
+          <h3 id="editModalTitle">تعديل</h3>
+        </div>
+        <button type="button" id="closeEditModalBtn" class="icon-btn" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="preview-frame">
+        <img id="editPreviewImg" src="" alt="معاينة الصورة" />
+      </div>
+
+      <div class="form-group">
+        <label for="editNameInput" class="form-label" id="editNameLabel">الاسم / العنوان</label>
+        <input type="text" id="editNameInput" class="form-input" />
+      </div>
+
+      <div class="form-group">
+        <label for="editSubInput" class="form-label" id="editSubLabel">المسار / اسم الطالبة</label>
+        <input type="text" id="editSubInput" class="form-input" />
+      </div>
+
+      <div id="projectExtraFields" class="hidden">
+        <div class="form-group">
+          <label for="editToolInput" class="form-label">الأداة</label>
+          <input type="text" id="editToolInput" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label for="editUrlInput" class="form-label">رابط المشروع</label>
+          <input type="text" id="editUrlInput" class="form-input" dir="ltr" />
+        </div>
+        <div class="form-group">
+          <label for="editDescInput" class="form-label">وصف مختصر</label>
+          <textarea id="editDescInput" class="form-input"></textarea>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="editImageFileInput" class="form-label">رفع صورة جديدة من الجهاز</label>
+        <input type="file" id="editImageFileInput" class="form-input" accept="image/*" />
+      </div>
+
+      <div class="form-group">
+        <label for="editImagePathInput" class="form-label">أو مسار الصورة في المستودع</label>
+        <input type="text" id="editImagePathInput" class="form-input" dir="ltr" />
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="cancelEditModalBtn" class="btn btn-soft">إلغاء</button>
+        <button type="button" id="saveEditGithubBtn" class="btn btn-primary">حفظ في GitHub</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- التذييل -->
+  <footer class="site-footer">
+    <p>منصة DIGITAL WORLD — عالم الإبداع الرقمي</p>
+  </footer>
+
+  <script>
+    const DATA_FILE = "gallery-data.json";
+    const IMG_DIR = "images/gallery";
+
+    const DEFAULT_CLASSES = [
+      { id: "class-1", dayLabel: "اليوم الأول", name: "الفصل الأول (1/1)", focus: "تصميم الويب والواجهات", coverImage: "./images/class-1.png" },
+      { id: "class-2", dayLabel: "اليوم الثاني", name: "الفصل الثاني (1/2)", focus: "البرمجة والتطبيقات التفاعلية", coverImage: "./images/class-2.png" },
+      { id: "class-3", dayLabel: "اليوم الثالث", name: "الفصل الثالث (1/3)", focus: "الروبوتات والمنطق الرقمي", coverImage: "./images/class-3.png" },
+      { id: "class-4", dayLabel: "اليوم الرابع", name: "الفصل الرابع (1/4)", focus: "البيانات والمحاكاة", coverImage: "./images/class-4.png" },
+      { id: "class-5", dayLabel: "اليوم الخامس", name: "الفصل الخامس (1/5)", focus: "التصميم الرقمي والوسائط", coverImage: "./images/class-5.png" },
+      { id: "class-6", dayLabel: "اليوم السادس", name: "الفصل السادس (1/6)", focus: "الحلول المدرسية والابتكار", coverImage: "./images/class-6.png" }
+    ];
+
+    const SAMPLE_TITLES = [
+      "بوابة الدوائر المنطقية التفاعلية",
+      "مفكرة المهام المدرسية الذكية",
+      "دليل السلامة الرقمية للطالبات",
+      "حاسبة المعدل والخطط الدراسية",
+      "معرض الهوية البصرية المدرسية",
+      "لعبة تعليمية للمفردات والتهجئة",
+      "لوحة متابعة الأنشطة الصفية",
+      "محاكاة التجارب العلمية البسيطة"
+    ];
+
+    const SAMPLE_TOOLS = ["HTML / CSS / JS", "MIT App Inventor", "Tinkercad", "SPIKE Prime", "Canva & Web", "محاكاة تفاعلية"];
+
+    function buildDefaultProjects(classesList) {
+      return classesList.flatMap((cls, cIdx) =>
+        Array.from({ length: 8 }, (_, pIdx) => {
+          const num = cIdx * 8 + pIdx + 1;
+          const slot = pIdx + 1;
+          return {
+            id: `proj-${num}`,
+            number: num,
+            slotInClass: slot,
+            classId: cls.id,
+            className: cls.name,
+            dayLabel: cls.dayLabel,
+            title: `${SAMPLE_TITLES[pIdx % SAMPLE_TITLES.length]} (${slot})`,
+            student: `طالبة ${num} — ${cls.name}`,
+            description: `مشروع تطبيقي ضمن ${cls.dayLabel} (${cls.name}) يركز على ${cls.focus}.`,
+            tool: SAMPLE_TOOLS[(cIdx + pIdx) % SAMPLE_TOOLS.length],
+            image: `./projects/${cls.id}/p${slot}.png`,
+            url: `./projects/${cls.id}/p${slot}/index.html`
+          };
+        })
+      );
+    }
+
+    let state = {
+      classes: JSON.parse(JSON.stringify(DEFAULT_CLASSES)),
+      projects: buildDefaultProjects(DEFAULT_CLASSES)
+    };
+
+    let isTeacher = false;
+    let view = "classes";
+    let currentClassId = null;
+    let searchText = "";
+    let editing = null; // { kind: "class" | "project", id: string }
+    let pickedFile = null;
+
+    // عناصر الواجهة
+    const modeBadge = document.getElementById("modeBadge");
+    const teacherModeBtn = document.getElementById("teacherModeBtn");
+    const visitorModeBtn = document.getElementById("visitorModeBtn");
+    const teacherGithubBar = document.getElementById("teacherGithubBar");
+    const classesSubtitle = document.getElementById("classesSubtitle");
+
+    const ghOwnerInput = document.getElementById("ghOwnerInput");
+    const ghRepoInput = document.getElementById("ghRepoInput");
+    const ghBranchInput = document.getElementById("ghBranchInput");
+    const ghTokenInput = document.getElementById("ghTokenInput");
+    const ghSyncStatus = document.getElementById("ghSyncStatus");
+
+    const classesView = document.getElementById("classesView");
+    const classDetailView = document.getElementById("classDetailView");
+    const classesGrid = document.getElementById("classesGrid");
+    const quickClassNav = document.getElementById("quickClassNav");
+    const projectsGrid = document.getElementById("projectsGrid");
+    const classSearchInput = document.getElementById("classSearchInput");
+
+    const editModal = document.getElementById("editModal");
+    const editPreviewImg = document.getElementById("editPreviewImg");
+    const editNameInput = document.getElementById("editNameInput");
+    const editSubInput = document.getElementById("editSubInput");
+    const projectExtraFields = document.getElementById("projectExtraFields");
+    const editToolInput = document.getElementById("editToolInput");
+    const editUrlInput = document.getElementById("editUrlInput");
+    const editDescInput = document.getElementById("editDescInput");
+    const editImageFileInput = document.getElementById("editImageFileInput");
+    const editImagePathInput = document.getElementById("editImagePathInput");
+    const saveEditGithubBtn = document.getElementById("saveEditGithubBtn");
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function fallbackSvg(title, badge) {
+      const t = String(title).slice(0, 28).replace(/[<>&"]/g, "");
+      const b = String(badge).slice(0, 22).replace(/[<>&"]/g, "");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4c2a85"/><stop offset="100%" stop-color="#2b8a88"/></linearGradient></defs>
+        <rect width="640" height="360" fill="url(#g)"/>
+        <text x="320" y="150" text-anchor="middle" fill="#e6f5f4" font-family="Tahoma, sans-serif" font-size="20" font-weight="bold">${b}</text>
+        <text x="320" y="200" text-anchor="middle" fill="#fff" font-family="Tahoma, sans-serif" font-size="22">${t}</text>
+      </svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    // حفظ إعدادات GitHub محلياً على جهاز المعلم لتدخلينها مرة واحدة فقط
+    function setupGithubInputs() {
+      const host = window.location.hostname;
+      const parts = window.location.pathname.split("/").filter(Boolean);
+      const autoOwner = host.endsWith(".github.io") ? host.replace(".github.io", "") : "";
+      const autoRepo = host.endsWith(".github.io") ? (parts[0] || "") : "";
+
+      ghOwnerInput.value = localStorage.getItem("dw_gh_owner") || autoOwner;
+      ghRepoInput.value = localStorage.getItem("dw_gh_repo") || autoRepo;
+      ghBranchInput.value = localStorage.getItem("dw_gh_branch") || "main";
+      ghTokenInput.value = localStorage.getItem("dw_gh_token") || "";
+
+      [ghOwnerInput, ghRepoInput, ghBranchInput, ghTokenInput].forEach(el => {
+        el.addEventListener("input", () => {
+          localStorage.setItem("dw_gh_owner", ghOwnerInput.value.trim());
+          localStorage.setItem("dw_gh_repo", ghRepoInput.value.trim());
+          localStorage.setItem("dw_gh_branch", ghBranchInput.value.trim() || "main");
+          localStorage.setItem("dw_gh_token", ghTokenInput.value.trim());
+        });
+      });
+    }
+
+    function utf8ToB64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function bufToB64(buf) {
+      const bytes = new Uint8Array(buf);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i += 0x8000) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      }
+      return btoa(bin);
+    }
+
+    async function saveFileToGithub(owner, repo, path, branch, token, contentB64, msg) {
+      const apiBase = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}`;
+      let sha = null;
+      const check = await fetch(`${apiBase}?ref=${encodeURIComponent(branch)}`, {
+        headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
+      });
+      if (check.ok) {
+        const j = await check.json();
+        sha = j.sha || null;
+      } else if (check.status !== 404) {
+        throw new Error(`تعذّر الوصول للمستودع (${check.status})`);
+      }
+
+      const payload = { message: msg, content: contentB64, branch };
+      if (sha) payload.sha = sha;
+
+      const put = await fetch(apiBase, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!put.ok) {
+        const err = await put.json().catch(() => ({}));
+        throw new Error(err.message || `فشل الحفظ (${put.status})`);
+      }
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch(`./${DATA_FILE}?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const d = await res.json();
+          if (Array.isArray(d.classes) && Array.isArray(d.projects)) {
+            state = d;
+            ghSyncStatus.textContent = "تم تحميل أحدث بيانات وصور المعرض من GitHub.";
+          }
+        }
+      } catch {}
+      render();
+    }
+
+    function applyMode() {
+      if (isTeacher) {
+        modeBadge.textContent = "وضع المعلم (تعديل وحفظ في GitHub)";
+        modeBadge.className = "mode-pill mode-teacher";
+        teacherModeBtn.classList.add("hidden");
+        visitorModeBtn.classList.remove("hidden");
+        teacherGithubBar.classList.remove("hidden");
+        classesSubtitle.textContent = "اختاري فصلاً لاستعراض مشاريعه، أو اضغطي «تعديل» لتحديث الصورة والبيانات وحفظها في GitHub.";
+      } else {
+        modeBadge.textContent = "وضع الزائر (مشاهدة فقط)";
+        modeBadge.className = "mode-pill mode-visitor";
+        teacherModeBtn.classList.remove("hidden");
+        visitorModeBtn.classList.add("hidden");
+        teacherGithubBar.classList.add("hidden");
+        classesSubtitle.textContent = "اختاري فصلاً لاستعراض مشاريعه الثمانية.";
+      }
+      render();
+    }
+
+    function render() {
+      if (view === "detail" && currentClassId) {
+        renderDetail();
+      } else {
+        renderClasses();
+      }
+    }
+
+    function renderClasses() {
+      classesGrid.innerHTML = state.classes.map(cls => {
+        const count = state.projects.filter(p => p.classId === cls.id).length;
+        const img = cls.coverImage || `./images/${cls.id}.png`;
+        const fb = fallbackSvg(cls.name, cls.dayLabel);
+        const editBtn = isTeacher
+          ? `<button type="button" class="class-img-edit-btn" data-edit-kind="class" data-edit-id="${cls.id}">تعديل الفصل والصورة</button>`
+          : "";
+
+        return `
+          <article class="class-card">
+            <div>
+              <div class="class-thumb-wrap">
+                <img src="${esc(img)}" alt="${esc(cls.name)}" data-fb="${esc(fb)}" onerror="if(this.dataset.fb&&this.src!==this.dataset.fb){this.src=this.dataset.fb;}" />
+                ${editBtn}
+              </div>
+              <div class="class-card-top">
+                <span class="day-pill">${esc(cls.dayLabel)}</span>
+                <span class="count-pill">${count} مشاريع</span>
+              </div>
+              <h3>${esc(cls.name)}</h3>
+              <p class="muted-text">المسار: ${esc(cls.focus)}</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-open-class="${cls.id}">
+              استعراض مشاريع الفصل (${count})
+            </button>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderDetail() {
+      const cls = state.classes.find(c => c.id === currentClassId);
+      if (!cls) return;
+
+      quickClassNav.innerHTML = state.classes.map(c =>
+        `<button type="button" class="quick-nav-btn ${c.id === currentClassId ? "active" : ""}" data-open-class="${c.id}">${esc(c.name)}</button>`
+      ).join("");
+
+      document.getElementById("activeClassDay").textContent = cls.dayLabel;
+      document.getElementById("activeClassTitle").textContent = cls.name;
+      document.getElementById("activeClassFocus").textContent = `المسار: ${cls.focus}`;
+
+      const q = searchText.trim().toLowerCase();
+      const list = state.projects.filter(p =>
+        p.classId === cls.id &&
+        (!q || p.title.toLowerCase().includes(q) || p.student.toLowerCase().includes(q) || p.tool.toLowerCase().includes(q))
+      );
+
+      if (!list.length) {
+        projectsGrid.innerHTML = `<div class="class-banner" style="grid-column:1/-1;"><p class="muted-text">لا توجد مشاريع مطابقة.</p></div>`;
+        return;
+      }
+
+      projectsGrid.innerHTML = list.map(proj => {
+        const img = proj.image || `./projects/${proj.classId}/p${proj.slotInClass}.png`;
+        const fb = fallbackSvg(proj.title, proj.className);
+        const editBtn = isTeacher
+          ? `<button type="button" class="btn btn-soft" data-edit-kind="project" data-edit-id="${proj.id}">تعديل</button>`
+          : "";
+        const gridStyle = isTeacher ? "" : `style="grid-template-columns:1fr;"`;
+
+        return `
+          <article class="project-card">
+            <div class="project-thumb-wrap">
+              <img src="${esc(img)}" alt="${esc(proj.title)}" data-fb="${esc(fb)}" onerror="if(this.dataset.fb&&this.src!==this.dataset.fb){this.src=this.dataset.fb;}" />
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span>مشروع #${proj.number}</span>
+                <span>${esc(proj.tool)}</span>
+              </div>
+              <h3 class="project-title">${esc(proj.title)}</h3>
+              <div class="student-name">${esc(proj.student)}</div>
+              <p class="project-desc">${esc(proj.description)}</p>
+              <div class="project-actions" ${gridStyle}>
+                ${editBtn}
+                <a href="${esc(proj.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">فتح المشروع</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openEdit(kind, id) {
+      if (!isTeacher) return;
+      pickedFile = null;
+      editImageFileInput.value = "";
+
+      if (kind === "class") {
+        const cls = state.classes.find(c => c.id === id);
+        if (!cls) return;
+        editing = { kind, id };
+        document.getElementById("editModalMeta").textContent = cls.dayLabel;
+        document.getElementById("editModalTitle").textContent = "تعديل بيانات وصورة الفصل";
+        document.getElementById("editNameLabel").textContent = "اسم الفصل";
+        document.getElementById("editSubLabel").textContent = "المسار / التخصص";
+        editNameInput.value = cls.name;
+        editSubInput.value = cls.focus;
+        projectExtraFields.classList.add("hidden");
+        const img = cls.coverImage || `./images/${cls.id}.png`;
+        editImagePathInput.value = img;
+        editPreviewImg.src = img;
+      } else {
+        const proj = state.projects.find(p => p.id === id);
+        if (!proj) return;
+        editing = { kind, id };
+        document.getElementById("editModalMeta").textContent = `${proj.className} • مشروع #${proj.number}`;
+        document.getElementById("editModalTitle").textContent = "تعديل بيانات وصورة المشروع";
+        document.getElementById("editNameLabel").textContent = "عنوان المشروع";
+        document.getElementById("editSubLabel").textContent = "اسم الطالبة";
+        editNameInput.value = proj.title;
+        editSubInput.value = proj.student;
+        editToolInput.value = proj.tool;
+        editUrlInput.value = proj.url;
+        editDescInput.value = proj.description;
+        projectExtraFields.classList.remove("hidden");
+        const img = proj.image || `./projects/${proj.classId}/p${proj.slotInClass}.png`;
+        editImagePathInput.value = img;
+        editPreviewImg.src = img;
+      }
+
+      editModal.classList.remove("hidden");
+    }
+
+    function closeEdit() {
+      editModal.classList.add("hidden");
+      editing = null;
+      pickedFile = null;
+    }
+
+    editImageFileInput.addEventListener("change", e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      pickedFile = f;
+      const r = new FileReader();
+      r.onload = () => { editPreviewImg.src = String(r.result || ""); };
+      r.readAsDataURL(f);
+    });
+
+    editImagePathInput.addEventListener("input", e => {
+      if (!pickedFile && e.target.value.trim()) {
+        editPreviewImg.src = e.target.value.trim();
+      }
+    });
+
+    saveEditGithubBtn.addEventListener("click", async () => {
+      if (!isTeacher || !editing) return;
+
+      const owner = ghOwnerInput.value.trim();
+      const repo = ghRepoInput.value.trim();
+      const branch = ghBranchInput.value.trim() || "main";
+      const token = ghTokenInput.value.trim();
+
+      if (!owner || !repo || !token) {
+        alert("أدخلي اسم الحساب (Owner)، واسم المستودع (Repository)، ورمز الوصول (Token) مرة واحدة للحفظ في GitHub.");
+        return;
+      }
+
+      saveEditGithubBtn.disabled = true;
+      saveEditGithubBtn.textContent = "جاري الحفظ...";
+      ghSyncStatus.textContent = "جاري حفظ التعديل في GitHub...";
+
+      try {
+        let imgPath = editImagePathInput.value.trim();
+
+        if (pickedFile) {
+          const safeName = pickedFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+          const repoPath = `${IMG_DIR}/${editing.id}-${Date.now()}-${safeName}`;
+          const b64 = bufToB64(await pickedFile.arrayBuffer());
+          await saveFileToGithub(owner, repo, repoPath, branch, token, b64, `Upload ${editing.id} image`);
+          imgPath = `./${repoPath}`;
+        }
+
+        if (editing.kind === "class") {
+          const cls = state.classes.find(c => c.id === editing.id);
+          if (cls) {
+            cls.name = editNameInput.value.trim() || cls.name;
+            cls.focus = editSubInput.value.trim() || cls.focus;
+            if (imgPath) cls.coverImage = imgPath;
+          }
+        } else {
+          const proj = state.projects.find(p => p.id === editing.id);
+          if (proj) {
+            proj.title = editNameInput.value.trim() || proj.title;
+            proj.student = editSubInput.value.trim() || proj.student;
+            proj.tool = editToolInput.value.trim() || proj.tool;
+            proj.url = editUrlInput.value.trim() || proj.url;
+            proj.description = editDescInput.value.trim() || proj.description;
+            if (imgPath) proj.image = imgPath;
+          }
+        }
+
+        const jsonB64 = utf8ToB64(JSON.stringify(state, null, 2));
+        await saveFileToGithub(owner, repo, DATA_FILE, branch, token, jsonB64, `Update ${editing.id}`);
+
+        ghSyncStatus.textContent = "تم الحفظ في GitHub بنجاح؛ سيظهر التحديث لجميع الزوار.";
+        closeEdit();
+        render();
+      } catch (err) {
+        ghSyncStatus.textContent = `تعذّر الحفظ: ${err.message}`;
+        alert(`تعذّر الحفظ في GitHub: ${err.message}`);
+      } finally {
+        saveEditGithubBtn.disabled = false;
+        saveEditGithubBtn.textContent = "حفظ في GitHub";
+      }
+    });
+
+    teacherModeBtn.addEventListener("click", () => { isTeacher = true; applyMode(); });
+    visitorModeBtn.addEventListener("click", () => { isTeacher = false; closeEdit(); applyMode(); });
+    document.getElementById("reloadFromGithubBtn").addEventListener("click", loadData);
+
+    document.getElementById("backToClassesBtn").addEventListener("click", () => {
+      view = "classes";
+      currentClassId = null;
+      searchText = "";
+      classSearchInput.value = "";
+      classesView.classList.remove("hidden");
+      classDetailView.classList.add("hidden");
+      render();
+    });
+
+    document.addEventListener("click", e => {
+      const openBtn = e.target.closest("[data-open-class]");
+      if (openBtn) {
+        view = "detail";
+        currentClassId = openBtn.dataset.openClass;
+        searchText = "";
+        classSearchInput.value = "";
+        classesView.classList.add("hidden");
+        classDetailView.classList.remove("hidden");
+        render();
+        return;
+      }
+      const editBtn = e.target.closest("[data-edit-kind]");
+      if (editBtn) {
+        openEdit(editBtn.dataset.editKind, editBtn.dataset.editId);
+      }
+    });
+
+    classSearchInput.addEventListener("input", e => {
+      searchText = e.target.value;
+      renderDetail();
+    });
+
+    document.getElementById("closeEditModalBtn").addEventListener("click", closeEdit);
+    document.getElementById("cancelEditModalBtn").addEventListener("click", closeEdit);
+    editModal.addEventListener("click", e => {
+      if (e.target === editModal) closeEdit();
+    });
+
+    setupGithubInputs();
+    applyMode();
+    loadData();
+  </script>
+</body>
+</html>
