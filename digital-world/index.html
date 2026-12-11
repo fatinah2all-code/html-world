@@ -21,6 +21,69 @@
       DIGITAL <span>WORLD</span>
     </div>
 
+<!-- لوحة إدارة المعلمة -->
+<section class="section admin-section" id="admin">
+
+  <h2>لوحة إدارة المعرض</h2>
+  <p>إدارة مشاريع الطالبات وتنظيم مشاركاتهن.</p>
+
+  <form id="projectForm" class="admin-form">
+
+    <label>رقم المشروع</label>
+    <input type="number" id="projectId"
+      min="1" max="50" required
+      placeholder="من 1 إلى 50">
+
+    <label>اسم المشروع</label>
+    <input type="text" id="projectName"
+      required placeholder="مثال: عالم الأحياء">
+
+    <label>أسماء الطالبات</label>
+    <input type="text" id="projectStudents"
+      required placeholder="أسماء المشاركات">
+
+    <label>وصف المشروع</label>
+    <textarea id="projectDescription"
+      required placeholder="اكتبي نبذة عن المشروع"></textarea>
+
+    <label>رابط المشروع الإلكتروني</label>
+    <input type="url" id="projectLink"
+      placeholder="https://example.com">
+
+    <label>رابط صورة المشروع</label>
+    <input type="url" id="projectImage"
+      placeholder="رابط صورة يبدأ بـ https://">
+
+    <label>يوم العرض</label>
+    <select id="projectDay" required>
+      <option value="1">اليوم الأول</option>
+      <option value="2">اليوم الثاني</option>
+      <option value="3">اليوم الثالث</option>
+      <option value="4">اليوم الرابع</option>
+      <option value="5">اليوم الخامس</option>
+      <option value="6">اليوم السادس</option>
+      <option value="7">اليوم السابع</option>
+      <option value="8">اليوم الثامن</option>
+      <option value="9">اليوم التاسع</option>
+    </select>
+
+    <label class="publish-label">
+      <input type="checkbox" id="projectPublished">
+      نشر المشروع للعرض
+    </label>
+
+    <button type="submit">حفظ المشروع</button>
+
+    <button type="button" id="resetForm">
+      تفريغ النموذج
+    </button>
+
+    <p id="adminMessage"></p>
+
+  </form>
+
+</section>
+
     <nav>
       <a href="#home">الرئيسية</a>
       <a href="#projects">المشاريع</a>
