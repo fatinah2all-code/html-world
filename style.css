@@ -29,28 +29,17 @@ footer{text-align:center;padding:22px 12px;color:var(--muted);border-top:1px sol
 .preview strong{display:block;color:var(--deep);font-size:1.25rem}
 @media(max-width:600px){.hero{padding:24px 0}.card{padding:16px}.section-title{align-items:flex-start;flex-direction:column}}
 /* =====================================
-   ضبط أحجام الصور في الموقع
-   Responsive Images
+   ملاحظة: ضبط الصور العادية في الصفحة الرئيسية
+   يمنع ظهور الصور بحجم كبير جدًا،
+   ويحافظ على أبعادها دون تشويه.
    ===================================== */
 
-img {
+body img:not(.site-logo) {
+    width: 100%;
+    max-width: 450px;
+    max-height: 300px;
+    height: auto;
+    object-fit: contain;
     display: block;
-    width: auto;
-    max-width: 90%;
-    max-height: 350px;
-    height: auto;
-    object-fit: contain;
     margin: 15px auto;
-}
-
-/* تصغير شعار الموقع */
-.logo {
-    width: 180px;
-    max-width: 60%;
-    max-height: 180px;
-    height: auto;
-    object-fit: contain;
-}
-    height: auto;
-    object-fit: contain;
 }
