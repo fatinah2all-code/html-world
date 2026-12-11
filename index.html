@@ -5,20 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DIGITAL WORLD — عالم الإبداع الرقمي</title>
 
-  <!-- استدعاء خطوط Cairo وTajawal لدعم الواجهة العربية -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-
-  <!-- ربط ملف التنسيق الخارجي -->
   <link rel="stylesheet" href="./style.css" />
 
-  <!-- تنسيقات شارة الوضع ولوحة الحفظ في GitHub وصور الفصول -->
   <style>
     .mode-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
       padding: 6px 14px;
       border-radius: 999px;
       font-family: 'Cairo', 'Tajawal', sans-serif;
@@ -35,15 +30,15 @@
       color: #1e2235;
     }
     .github-sync-bar {
-      margin-top: 18px;
-      padding: 16px;
+      margin-top: 16px;
+      padding: 14px 16px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.28);
     }
     .github-sync-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 10px;
       margin-top: 10px;
     }
@@ -52,13 +47,13 @@
       padding: 8px 11px;
       border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.96);
+      background: #ffffff;
       color: #1e2235;
       font-family: 'Tajawal', sans-serif;
       font-size: 0.9rem;
     }
     .sync-status {
-      margin-top: 10px;
+      margin-top: 8px;
       font-size: 0.88rem;
       font-weight: 700;
       color: #e6f5f4;
@@ -82,11 +77,31 @@
       position: absolute;
       bottom: 8px;
       inset-inline-start: 8px;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.5);
       background: rgba(30, 34, 53, 0.85);
       color: #fff;
       font-family: 'Tajawal', sans-serif;
       font-size: 0.8rem;
-      font-
+      font-weight: 700;
+      cursor: pointer;
+    }
+    textarea.form-input {
+      min-height: 76px;
+      resize: vertical;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الترويسة -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+          <span class="site-badge">DIGITAL WORLD • عالم الإبداع الرقمي</span>
+          <span id="modeBadge" class="mode-pill mode-visitor">وضع الزائر (مشاهدة فقط)</span>
+        </div>
+
+        <div class="header-actions">
