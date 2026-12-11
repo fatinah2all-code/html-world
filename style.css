@@ -28,7 +28,13 @@ footer{text-align:center;padding:22px 12px;color:var(--muted);border-top:1px sol
 .preview{background:#fff;border:1px dashed #cfc4dc;border-radius:18px;padding:28px;text-align:center;min-height:230px;display:grid;place-items:center}
 .preview strong{display:block;color:var(--deep);font-size:1.25rem}
 @media(max-width:600px){.hero{padding:24px 0}.card{padding:16px}.section-title{align-items:flex-start;flex-direction:column}}
-/* ضبط جميع الصور لتناسب حجم الشاشة */
+/* =========================================
+   ملاحظة: كود ضبط الصور لجميع أحجام الشاشات
+   Responsive Images
+   يجعل الصور تتناسب تلقائيًا مع الجوال
+   والآيباد والكمبيوتر دون تشويه أبعادها.
+   ========================================= */
+
 img {
     max-width: 100%;
     height: auto;
@@ -37,7 +43,7 @@ img {
     margin: 10px auto;
 }
 
-/* ضبط الصور داخل البطاقات */
+/* ضبط صور المشاريع والبطاقات */
 .card img,
 .project img {
     width: 100%;
