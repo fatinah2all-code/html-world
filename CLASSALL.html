@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>معرض الفصول الرقمية | 6 فصول — 48 مشروعاً</title>
+
+  <!-- =========================================================
+       [1] الخطوط والألوان (نقطة تعديل الهوية البصرية)
+       ========================================================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* ألوان الهوية البصرية: بنفسجي داكن، بنفسجي متوسط، تركواز، فضي/رمادي هادئ */
+      --primary: #4c2a85;
+      --primary-soft: #7663a8;
+      --accent: #2b8a88;
+      --accent-light: #e6f5f4;
+      --silver: #eef1f7;
+      --bg-page: #f8f9fb;
+      --bg-card: #ffffff;
+      --text-main: #1e2235;
+      --text-muted: #5c627a;
+      --border-soft: #dfe3ee;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 10px rgba(30, 34, 53, 0.05);
+      --shadow-md: 0 10px 25px rgba(76, 42, 133, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand-title, .stat-num {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =========================================================
+       [2] الترويسة والواجهة الرئيسية
+       ========================================================= */
+    header.hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-soft) 100%);
+      color: #ffffff;
+      padding: 40px 0 36px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-soft);
+    }
+
+    .btn-ghost {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-ghost:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-light {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border-soft);
+    }
+
+    .btn-light:hover {
+      border-color: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .hero p.subtitle {
+      max-width: 760px;
+      font-size: 1.02rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 24px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .stat-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.88rem;
+      opacity: 0.92;
+    }
+
+    /* =========================================================
+       [3] شريط الفصول والبحث والتنقل
+       ========================================================= */
+    .controls-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin: -22px auto 26px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      z-index: 5;
+    }
+
+    .top-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb strong {
+      color: var(--primary);
+    }
+
+    .class-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .class-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .class-pill:hover {
+      border-color: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .class-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--silver);
+    }
+
+    .search-wrap {
+      flex: 1 1 260px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 15px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: #fcfcfd;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    .toggle-fav {
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .toggle-fav.active {
+      background: var(--accent-light);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* =========================================================
+       [4] الصفحة الأولى: شبكة الفصول الستة
+       ========================================================= */
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border-soft);
+    }
+
+    .section-heading h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .classes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .class-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .class-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .class-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .day-badge {
+      background: var(--accent-light);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .count-badge {
+      background: var(--silver);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .class-card h3 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .class-focus {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary-soft);
+      margin-bottom: 10px;
+    }
+
+    .class-desc {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .class-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--silver);
+    }
+
+    /* =========================================================
+       [5] صفحة الفصل المختار: بطاقات المشاريع الثمانية
+       ========================================================= */
+    .class-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-right: 5px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 20px;
+      margin-bottom: 42px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .project-thumb-wrap {
+      position: relative;
+      height: 168px;
+      background: var(--silver);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .project-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .custom-photo-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(43, 138, 136, 0.92);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .project-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .project-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #f1eef9;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .fav-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #9aa1b8;
+      line-height: 1;
+    }
+
+    .fav-btn.saved {
+      color: #d97706;
+    }
+
+    .project-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .student-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--silver);
+    }
+
+    .tool-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-page);
+      padding: 4px 9px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 44px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-soft);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+      margin-bottom: 36px;
+    }
+
+    /* =========================================================
+       [6] نافذة إدارة صورة المشروع وتفاصيله (Modal)
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 23, 38, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .close-modal {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-preview-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      background: var(--silver);
+      margin-bottom: 14px;
+    }
+
+    .photo-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .photo-box label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+
+    .status-msg {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      min-height: 20px;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--silver);
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 16px 38px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الترويسة الرئيسية -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="brand-badge">معرض الفصول الرقمية • 6 فصول × 8 مشاريع (48 مشروعاً)</div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-ghost" id="homeTopBtn">الصفحة الأولى (الفصول)</button>
+          <button type="button" class="btn btn-ghost" id="exportJsonBtn">تصدير JSON</button>
+          <button type="button" class="btn btn-accent" id="resetAllPhotosBtn">استعادة كل صور GitHub</button>
+        </div>
+      </div>
+
+      <h1>معرض مشاريع الفصول الستة</h1>
+      <p class="subtitle">
+        اختاري الفصل لعرض مشاريعه الثمانية في صفحة مستقلة، مع إمكانية تغيير صورة أي مشروع من الجهاز أو من مسارات صور GitHub وبقاء التعديل محفوظاً تلقائياً.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-num">6</span>
+          <span class="stat-label">فصول دراسية (6 أيام)</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">8</span>
+          <span class="stat-label">مشاريع في كل فصل/يوم</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">48</span>
+          <span class="stat-label">إجمالي المشاريع</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="customPhotosCount">0</span>
+          <span class="stat-label">صور معدّلة محفوظة</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- شريط التنقل بين الفصول والبحث -->
+    <section class="controls-bar" aria-label="التنقل والبحث">
+      <div class="top-nav-row">
+        <div class="breadcrumb" id="breadcrumbNav">
+          <span>المسار:</span>
+          <strong>جميع الفصول</strong>
+        </div>
+        <button type="button" class="btn btn-light" id="backToClassesBtn" style="display: none;">
+          ← العودة إلى الصفحة الأولى (الفصول)
+        </button>
+      </div>
+
+      <div class="class-pills" id="classPills" role="navigation" aria-label="اختيار الفصل"></div>
+
+      <div class="filter-row" id="classFilterRow" style="display: none;">
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="ابحثي داخل مشاريع الفصل الثمانية باسم المشروع أو الطالبة أو الأداة..."
+            aria-label="بحث داخل مشاريع الفصل"
+          />
+        </div>
+        <button type="button" class="toggle-fav" id="favFilterBtn">
+          ★ المفضلة (<span id="favCount">0</span>)
+        </button>
+      </div>
+    </section>
+
+    <!-- حاوية الصفحة الأولى (الفصول) أو صفحة الفصل المختار (8 مشاريع) -->
+    <section id="viewContainer" aria-live="polite"></section>
+  </main>
+
+  <!-- نافذة إدارة صورة المشروع وتفاصيله -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div id="modalBadge" class="project-num" style="margin-bottom: 6px;"></div>
+          <h3 id="modalTitle" class="project-title" style="font-size: 1.2rem;"></h3>
+          <div id="modalStudent" class="student-name"></div>
+        </div>
+        <button type="button" class="close-modal" id="closeModalBtn" aria-label="إغلاق">✕</button>
+      </div>
+
+      <img id="modalPreviewImg" class="modal-preview-img" alt="معاينة صورة المشروع" />
+      <p id="modalDesc" class="project-desc"></p>
+
+      <!-- قسم تغيير صورة المشروع (رفع من الجهاز أو مسار/رابط من GitHub) -->
+      <div class="photo-box">
+        <label for="photoFileInput">1) تغيير الصورة برفع ملف من الجهاز (يُحفظ في المتصفح):</label>
+        <input type="file" id="photoFileInput" accept="image/*" class="text-input" />
+
+        <label for="photoPathInput" style="margin-top: 12px;">
+          2) أو إدخال مسار/رابط صورة موجود في GitHub (مثال: ./projects/p1/thumb.png):
+        </label>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <input
+            type="text"
+            id="photoPathInput"
+            class="text-input"
+            style="flex: 1 1 240px;"
+            placeholder="./projects/class-1/proj-1.png"
+          />
+          <button type="button" class="btn btn-primary" id="applyPathBtn">تطبيق المسار</button>
+        </div>
+
+        <div class="status-msg" id="photoStatusMsg"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" id="restoreDefaultPhotoBtn">استعادة صورة GitHub الافتراضية</button>
+        <a id="modalProjectLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-accent">فتح المشروع ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      منصة عرض مشاريع الفصول الستة — متوافقة مع GitHub Pages وتحفظ تعديلات الصور محلياً
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       [7] بيانات الفصول والمشاريع (6 فصول × 8 مشاريع = 48 مشروعاً)
+       عدّلي أسماء الفصول، المشاريع، ومسارات صور GitHub السابقة هنا
+       ========================================================= -->
+  <script>
+    const CLASSES_DATA = [
+      {
+        id: "class-1",
+        dayLabel: "اليوم الأول • الفصل 1",
+        name: "الفصل الأول",
+        focus: "تصميم المواقع والواجهات التفاعلية",
+        summary: "يضم 8 مشاريع طلابية في بناء صفحات الويب المتجاوبة وتنسيق الواجهات."
+      },
+      {
+        id: "class-2",
+        dayLabel: "اليوم الثاني • الفصل 2",
+        name: "الفصل الثاني",
+        focus: "البرمجة والتطبيقات المدرسية",
+        summary: "يضم 8 مشاريع طلابية في البرمجة التفاعلية وحل المشكلات الرقمية."
+      },
+      {
+        id: "class-3",
+        dayLabel: "اليوم الثالث • الفصل 3",
+        name: "الفصل الثالث",
+        focus: "المنطق الرقمي والروبوتات",
+        summary: "يضم 8 مشاريع طلابية في الدوائر المنطقية والأنظمة الذكية."
+      },
+      {
+        id: "class-4",
+        dayLabel: "اليوم الرابع • الفصل 4",
+        name: "الفصل الرابع",
+        focus: "البيانات والمحاكاة العلمية",
+        summary: "يضم 8 مشاريع طلابية في عرض البيانات والنماذج التفاعلية."
+      },
+      {
+        id: "class-5",
+        dayLabel: "اليوم الخامس • الفصل 5",
+        name: "الفصل الخامس",
+        focus: "التصميم الرقمي والهوية البصرية",
+        summary: "يضم 8 مشاريع طلابية في الجرافيك التعليمي والوسائط."
+      },
+      {
+        id: "class-6",
+        dayLabel: "اليوم السادس • الفصل 6",
+        name: "الفصل السادس",
+        focus: "المبادرات والابتكار التقني",
+        summary: "يضم 8 مشاريع طلابية تخدم البيئة المدرسية والمجتمع."
+      }
+    ];
+
+    const TOPIC_TITLES = [
+      "بوابة الدوائر المنطقية",
+      "مفكرة المهام الذكية",
+      "دليل السلامة الرقمية",
+      "حاسبة المعدل والخطط",
+      "هوية المعرض الرقمي",
+      "لعبة المفردات التفاعلية",
+      "لوحة الأنشطة الصفية",
+      "محاكاة التجارب العلمية"
+    ];
+
+    const TOOLS_LIST = [
+      "HTML / CSS / JS",
+      "Python / Web",
+      "Tinkercad",
+      "MIT App Inventor",
+      "Canva & Web",
+      "محاكاة تفاعلية"
+    ];
+
+    // توليد صورة SVG بديلة أنيقة في حال لم يُعثر على صورة GitHub أثناء المعاينة
+    function createFallbackSvgDataUrl(title, className, indexInClass) {
+      const safeTitle = String(title).slice(0, 26);
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4c2a85"/>
+              <stop offset="100%" stop-color="#2b8a88"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="360" fill="url(#g)"/>
+          <circle cx="520" cy="70" r="90" fill="rgba(255,255,255,0.08)"/>
+          <circle cx="90" cy="300" r="110" fill="rgba(255,255,255,0.06)"/>
+          <rect x="36" y="36" width="528" height="288" rx="18" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.25)"/>
+          <text x="564" y="86" text-anchor="end" fill="#e6f5f4" font-family="sans-serif" font-size="20" font-weight="bold">${className} • مشروع ${indexInClass}</text>
+          <text x="300" y="185" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="bold">${safeTitle}</text>
+          <text x="300" y="230" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="sans-serif" font-size="16">معاينة مشروع • قابل لتغيير الصورة وحفظها</text>
+        </svg>
+      `.trim();
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    // توليد 8 مشاريع لكل فصل (المجموع 48 مشروعاً)
+    // عدّلي defaultGithubImage لكل مشروع ليشير إلى مسار صورته في مستودع GitHub
+    const PROJECTS_DATA = CLASSES_DATA.flatMap((cls, cIdx) =>
+      Array.from({ length: 8 }, (_, pIdx) => {
+        const globalNum = cIdx * 8 + pIdx + 1;
+        const pIndex = pIdx + 1;
+        const title = `${TOPIC_TITLES[pIdx]} (${pIndex})`;
+        return {
+          id: `${cls.id}-p${pIndex}`,
+          numberInClass: pIndex,
+          globalNumber: globalNum,
+          classId: cls.id,
+          className: cls.name,
+          dayLabel: cls.dayLabel,
+          title,
+          student: `طالبة ${globalNum} — ${cls.name}`,
+          description: `مشروع ضمن ${cls.name} (${cls.focus}) يعرض الفكرة وآلية العمل بشكل واضح ومباشر.`,
+          tool: TOOLS_LIST[(cIdx + pIdx) % TOOLS_LIST.length],
+          // مسار نسبي افتراضي لصورة المشروع داخل مستودع GitHub
+          defaultGithubImage: `./projects/${cls.id}/project-${pIndex}.png`,
+          fallbackImage: createFallbackSvgDataUrl(title, cls.name, pIndex),
+          url: `./projects/${cls.id}/project-${pIndex}/index.html`
+        };
+      })
+    );
+
+    // =========================================================
+    // [8] حفظ حالة التنقل، المفضلة، والصور المعدّلة (localStorage + IndexedDB)
+    // =========================================================
+    const LS_VIEW_KEY = "classes_gallery_selected_class_v1";
+    const LS_FAV_KEY = "classes_gallery_favs_v1";
+    const LS_PHOTO_PATHS_KEY = "classes_gallery_photo_paths_v1";
+    const IDB_NAME = "ClassesGalleryImagesDB";
+    const IDB_STORE = "uploadedImages";
+
+    let state = {
+      // null تعني الصفحة الأولى (عرض الفصول الستة)، أو معرف فصل مثل "class-1"
+      selectedClassId: localStorage.getItem(LS_VIEW_KEY) || null,
+      searchQuery: "",
+      onlyFavorites: false,
+      favorites: JSON.parse(localStorage.getItem(LS_FAV_KEY) || "[]"),
+      // يحفظ مسارات/روابط الصور المعدّلة أو علامة "IDB:" للصور المرفوعة من الجهاز
+      customPhotoRefs: JSON.parse(localStorage.getItem(LS_PHOTO_PATHS_KEY) || "{}"),
+      // ذاكرة مؤقتة لبيانات الصور المرفوعة من IndexedDB بعد التحميل
+      uploadedDataUrls: {},
+      activeProjectId: null
+    };
+
+    function openImagesDB() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) {
+          resolve(null);
+          return;
+        }
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadUploadedImagesFromDB() {
+      try {
+        const db = await openImagesDB();
+        if (!db) return;
+        const tx = db.transaction(IDB_STORE, "readonly");
+        const store = tx.objectStore(IDB_STORE);
+        const keysReq = store.getAllKeys();
+        const valsReq = store.getAll();
+        await new Promise(res => {
+          tx.oncomplete = res;
+          tx.onerror = res;
+        });
+        const keys = keysReq.result || [];
+        const vals = valsReq.result || [];
+        keys.forEach((k, idx) => {
+          state.uploadedDataUrls[k] = vals[idx];
+        });
+      } catch (err) {
+        console.warn("تعذر قراءة الصور المخزنة محلياً:", err);
+      }
+    }
+
+    async function saveUploadedImageToDB(projectId, dataUrl) {
+      state.uploadedDataUrls[projectId] = dataUrl;
+      state.customPhotoRefs[projectId] = "IDB:" + projectId;
+      saveMetaState();
+      try {
+        const db = await openImagesDB();
+        if (!db) return;
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(dataUrl, projectId);
+        await new Promise(res => {
+          tx.oncomplete = res;
+          tx.onerror = res;
+        });
+      } catch (err) {
+        console.warn("تعذر حفظ الصورة في IndexedDB:", err);
+      }
+    }
+
+    async function deleteUploadedImageFromDB(projectId) {
+      delete state.uploadedDataUrls[projectId];
+      delete state.customPhotoRefs[projectId];
+      saveMetaState();
+      try {
+        const db = await openImagesDB();
+        if (!db) return;
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).delete(projectId);
+      } catch (err) {
+        console.warn(err);
+      }
+    }
+
+    function saveMetaState() {
+      if (state.selectedClassId) {
+        localStorage.setItem(LS_VIEW_KEY, state.selectedClassId);
+      } else {
+        localStorage.removeItem(LS_VIEW_KEY);
+      }
+      localStorage.setItem(LS_FAV_KEY, JSON.stringify(state.favorites));
+      localStorage.setItem(LS_PHOTO_PATHS_KEY, JSON.stringify(state.customPhotoRefs));
+      updateCustomPhotosCounter();
+    }
+
+    function updateCustomPhotosCounter() {
+      const count = Object.keys(state.customPhotoRefs).length;
+      document.getElementById("customPhotosCount").textContent = count;
+    }
+
+    function getProjectImageSrc(project) {
+      const ref = state.customPhotoRefs[project.id];
+      if (ref && ref.startsWith("IDB:") && state.uploadedDataUrls[project.id]) {
+        return state.uploadedDataUrls[project.id];
+      }
+      if (ref && !ref.startsWith("IDB:")) {
+        return ref;
+      }
+      return project.defaultGithubImage;
+    }
+
+    function hasCustomPhoto(projectId) {
+      return Boolean(state.customPhotoRefs[projectId]);
+    }
+
+    // =========================================================
+    // [9] عرض الصفحة الأولى (الفصول) أو صفحة الفصل المختار (8 مشاريع)
+    // =========================================================
+    const viewContainerEl = document.getElementById("viewContainer");
+    const classPillsEl = document.getElementById("classPills");
+    const breadcrumbEl = document.getElementById("breadcrumbNav");
+    const backToClassesBtn = document.getElementById("backToClassesBtn");
+    const classFilterRow = document.getElementById("classFilterRow");
+    const searchInputEl = document.getElementById("searchInput");
+    const favFilterBtnEl = document.getElementById("favFilterBtn");
+    const favCountEl = document.getElementById("favCount");
+
+    function selectClass(classId) {
+      state.selectedClassId = classId || null;
+      state.searchQuery = "";
+      state.onlyFavorites = false;
+      searchInputEl.value = "";
+      favFilterBtnEl.classList.remove("active");
+      saveMetaState();
+      renderNavigation();
+      renderCurrentView();
+    }
+
+    function renderNavigation() {
+      const allBtn = `
+        <button
+          type="button"
+          class="class-pill ${state.selectedClassId === null ? "active" : ""}"
+          data-nav-class=""
+        >
+          جميع الفصول (6)
+        </button>
+      `;
+
+      const pills = CLASSES_DATA.map(cls => {
+        const active = state.selectedClassId === cls.id ? "active" : "";
+        return `
+          <button
+            type="button"
+            class="class-pill ${active}"
+            data-nav-class="${cls.id}"
+          >
+            ${escapeHtml(cls.name)} (8)
+          </button>
+        `;
+      }).join("");
+
+      classPillsEl.innerHTML = allBtn + pills;
+
+      if (state.selectedClassId) {
+        const currentCls = CLASSES_DATA.find(c => c.id === state.selectedClassId);
+        breadcrumbEl.innerHTML = `
+          <span>المسار:</span>
+          <span>الفصول</span>
+          <span>/</span>
+          <strong>${escapeHtml(currentCls ? currentCls.name : "الفصل")}</strong>
+        `;
+        backToClassesBtn.style.display = "inline-flex";
+        classFilterRow.style.display = "flex";
+      } else {
+        breadcrumbEl.innerHTML = `
+          <span>المسار:</span>
+          <strong>الصفحة الأولى — الفصول الستة</strong>
+        `;
+        backToClassesBtn.style.display = "none";
+        classFilterRow.style.display = "none";
+      }
+
+      favCountEl.textContent = state.favorites.length;
+    }
+
+    function renderCurrentView() {
+      if (!state.selectedClassId) {
+        renderClassesHomePage();
+      } else {
+        renderSingleClassPage(state.selectedClassId);
+      }
+      attachFallbackHandlers();
+    }
+
+    // الصفحة الأولى: تعرض بطاقات الفصول الستة فقط (8 مشاريع لكل فصل)
+    function renderClassesHomePage() {
+      const cardsHtml = CLASSES_DATA.map(cls => {
+        const classProjectsCount = PROJECTS_DATA.filter(p => p.classId === cls.id).length;
+        return `
+          <article class="class-card">
+            <div>
+              <div class="class-card-top">
+                <span class="day-badge">${escapeHtml(cls.dayLabel)}</span>
+                <span class="count-badge">${classProjectsCount} مشاريع</span>
+              </div>
+              <h3>${escapeHtml(cls.name)}</h3>
+              <div class="class-focus">${escapeHtml(cls.focus)}</div>
+              <p class="class-desc">${escapeHtml(cls.summary)}</p>
+            </div>
+            <div class="class-card-footer">
+              <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 700;">
+                انقري لعرض مشاريع الفصل
+              </span>
+              <button type="button" class="btn btn-primary" data-open-class="${cls.id}">
+                دخول الفصل ←
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      viewContainerEl.innerHTML = `
+        <div class="section-heading">
+          <h2>الفصول الدراسية (اختاري فصلاً لعرض مشاريعه الثمانية)</h2>
+          <span style="font-weight: 700; color: var(--text-muted);">6 فصول • 8 مشاريع لكل فصل</span>
+        </div>
+        <div class="classes-grid">${cardsHtml}</div>
+      `;
+    }
+
+    // صفحة الفصل المختار: تعرض مشاريع الفصل الثمانية
+    function renderSingleClassPage(classId) {
+      const cls = CLASSES_DATA.find(c => c.id === classId);
+      if (!cls) {
+        renderClassesHomePage();
+        return;
+      }
+
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = PROJECTS_DATA.filter(p => {
+        if (p.classId !== classId) return false;
+        if (state.onlyFavorites && !state.favorites.includes(p.id)) return false;
+        if (!q) return true;
+        return (
+          p.title.toLowerCase().includes(q) ||
+          p.student.toLowerCase().includes(q) ||
+          p.tool.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q)
+        );
+      });
+
+      const bannerHtml = `
+        <div class="class-banner">
+          <div>
+            <span class="day-badge" style="margin-bottom: 6px; display: inline-block;">${escapeHtml(cls.dayLabel)}</span>
+            <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--primary);">
+              ${escapeHtml(cls.name)} — ${escapeHtml(cls.focus)}
+            </h2>
+            <p style="color: var(--text-muted); font-size: 0.94rem;">${escapeHtml(cls.summary)}</p>
+          </div>
+          <div style="font-weight: 800; color: var(--accent);">
+            المعروض: ${filtered.length} من 8 مشاريع
+          </div>
+        </div>
+      `;
+
+      if (filtered.length === 0) {
+        viewContainerEl.innerHTML = `
+          ${bannerHtml}
+          <div class="empty-state">
+            <h3>لا توجد مشاريع مطابقة للبحث في هذا الفصل</h3>
+            <p>جرّبي مسح كلمة البحث أو إلغاء تصفية المفضلة.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const cardsHtml = filtered.map(proj => {
+        const isFav = state.favorites.includes(proj.id);
+        const imgSrc = getProjectImageSrc(proj);
+        const isCustom = hasCustomPhoto(proj.id);
+
+        return `
+          <article class="project-card">
+            <div class="project-thumb-wrap">
+              <img
+                src="${escapeAttr(imgSrc)}"
+                data-fallback="${escapeAttr(proj.fallbackImage)}"
+                alt="${escapeAttr(proj.title)}"
+                class="project-thumb"
+                loading="lazy"
+              />
+              ${isCustom ? `<span class="custom-photo-tag">صورة معدّلة</span>` : ""}
+            </div>
+
+            <div class="project-body">
+              <div>
+                <div class="card-top">
+                  <span class="project-num">مشروع ${proj.numberInClass} من 8</span>
+                  <button
+                    type="button"
+                    class="fav-btn ${isFav ? "saved" : ""}"
+                    data-fav-id="${proj.id}"
+                    aria-label="المفضلة"
+                  >${isFav ? "★" : "☆"}</button>
+                </div>
+                <h3 class="project-title">${escapeHtml(proj.title)}</h3>
+                <div class="student-name">${escapeHtml(proj.student)}</div>
+                <p class="project-desc">${escapeHtml(proj.description)}</p>
+              </div>
+
+              <div>
+                <span class="tool-tag">${escapeHtml(proj.tool)}</span>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-primary" style="flex: 1;" data-edit-photo-id="${proj.id}">
+                    تغيير الصورة / التفاصيل
+                  </button>
+                  <a href="${escapeAttr(proj.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-light">
+                    فتح ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      viewContainerEl.innerHTML = `
+        ${bannerHtml}
+        <div class="projects-grid">${cardsHtml}</div>
+      `;
+    }
+
+    // تعويض أي صورة غير موجودة في المعاينة بصورة SVG بديلة دون كسر الواجهة
+    function attachFallbackHandlers() {
+      document.querySelectorAll("img[data-fallback]").forEach(img => {
+        img.onerror = function () {
+          if (this.dataset.appliedFallback) return;
+          this.dataset.appliedFallback = "1";
+          this.src = this.dataset.fallback;
+        };
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    // =========================================================
+    // [10] نافذة تعديل الصورة وحفظها + الأحداث
+    // =========================================================
+    const modalEl = document.getElementById("projectModal");
+    const modalPreviewImg = document.getElementById("modalPreviewImg");
+    const photoFileInput = document.getElementById("photoFileInput");
+    const photoPathInput = document.getElementById("photoPathInput");
+    const photoStatusMsg = document.getElementById("photoStatusMsg");
+
+    function openProjectModal(projectId) {
+      const proj = PROJECTS_DATA.find(p => p.id === projectId);
+      if (!proj) return;
+
+      state.activeProjectId = proj.id;
+      document.getElementById("modalBadge").textContent = `${proj.className} • ${proj.dayLabel} • مشروع ${proj.numberInClass}/8`;
+      document.getElementById("modalTitle").textContent = proj.title;
+      document.getElementById("modalStudent").textContent = proj.student;
+      document.getElementById("modalDesc").textContent = proj.description;
+      document.getElementById("modalProjectLink").href = proj.url;
+
+      const currentRef = state.customPhotoRefs[proj.id] || "";
+      photoPathInput.value = currentRef && !currentRef.startsWith("IDB:")
+        ? currentRef
+        : proj.defaultGithubImage;
+      photoFileInput.value = "";
+      photoStatusMsg.textContent = "";
+
+      modalPreviewImg.dataset.appliedFallback = "";
+      modalPreviewImg.dataset.fallback = proj.fallbackImage;
+      modalPreviewImg.src = getProjectImageSrc(proj);
+      modalPreviewImg.onerror = function () {
+        if (this.dataset.appliedFallback) return;
+        this.dataset.appliedFallback = "1";
+        this.src = proj.fallbackImage;
+      };
+
+      modalEl.classList.add("open");
+    }
+
+    // رفع صورة من الجهاز وحفظها في IndexedDB + localStorage
+    photoFileInput.addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !state.activeProjectId) return;
+      const projId = state.activeProjectId;
+
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const dataUrl = reader.result;
+        await saveUploadedImageToDB(projId, dataUrl);
+        modalPreviewImg.dataset.appliedFallback = "";
+        modalPreviewImg.src = dataUrl;
+        photoStatusMsg.textContent = "تم حفظ الصورة المرفوعة من الجهاز وستبقى بعد إعادة التحميل.";
+        renderCurrentView();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // تطبيق مسار أو رابط صورة موجود في GitHub
+    document.getElementById("applyPathBtn").addEventListener("click", () => {
+      if (!state.activeProjectId) return;
+      const proj = PROJECTS_DATA.find(p => p.id === state.activeProjectId);
+      const val = photoPathInput.value.trim();
+      if (!val) {
+        photoStatusMsg.textContent = "يرجى إدخال مسار أو رابط صورة صحيح.";
+        return;
+      }
+      state.customPhotoRefs[proj.id] = val;
+      saveMetaState();
+      modalPreviewImg.dataset.appliedFallback = "";
+      modalPreviewImg.src = val;
+      photoStatusMsg.textContent = "تم حفظ مسار الصورة بنجاح.";
+      renderCurrentView();
+    });
+
+    // استعادة صورة GitHub الافتراضية للمشروع الحالي
+    document.getElementById("restoreDefaultPhotoBtn").addEventListener("click", async () => {
+      if (!state.activeProjectId) return;
+      const proj = PROJECTS_DATA.find(p => p.id === state.activeProjectId);
+      await deleteUploadedImageFromDB(proj.id);
+      photoPathInput.value = proj.defaultGithubImage;
+      modalPreviewImg.dataset.appliedFallback = "";
+      modalPreviewImg.src = proj.defaultGithubImage;
+      photoStatusMsg.textContent = "تمت استعادة الصورة الافتراضية للمشروع.";
+      renderCurrentView();
+    });
+
+    // استعادة جميع الصور الافتراضية
+    document.getElementById("resetAllPhotosBtn").addEventListener("click", async () => {
+      for (const projId of Object.keys(state.customPhotoRefs)) {
+        await deleteUploadedImageFromDB(projId);
+      }
+      state.customPhotoRefs = {};
+      state.uploadedDataUrls = {};
+      saveMetaState();
+      renderCurrentView();
+    });
+
+    // تصدير البيانات والمسارات المعدّلة بصيغة JSON
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const payload = PROJECTS_DATA.map(p => ({
+        id: p.id,
+        classId: p.classId,
+        className: p.className,
+        dayLabel: p.dayLabel,
+        numberInClass: p.numberInClass,
+        title: p.title,
+        student: p.student,
+        tool: p.tool,
+        url: p.url,
+        defaultGithubImage: p.defaultGithubImage,
+        savedPhotoRef: state.customPhotoRefs[p.id] || p.defaultGithubImage
+      }));
+      const blob = new Blob(["\uFEFF" + JSON.stringify(payload, null, 2)], {
+        type: "application/json;charset=utf-8"
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "classes-48-projects.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // أحداث التنقل والبحث
+    classPillsEl.addEventListener("click", e => {
+      const btn = e.target.closest("[data-nav-class]");
+      if (!btn) return;
+      selectClass(btn.dataset.navClass || null);
+    });
+
+    viewContainerEl.addEventListener("click", e => {
+      const openClassBtn = e.target.closest("[data-open-class]");
+      if (openClassBtn) {
+        selectClass(openClassBtn.dataset.openClass);
+        return;
+      }
+
+      const favBtn = e.target.closest("[data-fav-id]");
+      if (favBtn) {
+        const id = favBtn.dataset.favId;
+        if (state.favorites.includes(id)) {
+          state.favorites = state.favorites.filter(x => x !== id);
+        } else {
+          state.favorites.push(id);
+        }
+        saveMetaState();
+        favCountEl.textContent = state.favorites.length;
+        renderCurrentView();
+        return;
+      }
+
+      const editBtn = e.target.closest("[data-edit-photo-id]");
+      if (editBtn) {
+        openProjectModal(editBtn.dataset.editPhotoId);
+      }
+    });
+
+    backToClassesBtn.addEventListener("click", () => selectClass(null));
+    document.getElementById("homeTopBtn").addEventListener("click", () => selectClass(null));
+
+    searchInputEl.addEventListener("input", e => {
+      state.searchQuery = e.target.value;
+      renderCurrentView();
+    });
+
+    favFilterBtnEl.addEventListener("click", () => {
+      state.onlyFavorites = !state.onlyFavorites;
+      favFilterBtnEl.classList.toggle("active", state.onlyFavorites);
+      renderCurrentView();
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      modalEl.classList.remove("open");
+    });
+
+    modalEl.addEventListener("click", e => {
+      if (e.target === modalEl) modalEl.classList.remove("open");
+    });
+
+    // تهيئة التطبيق عند التحميل
+    (async function initApp() {
+      await loadUploadedImagesFromDB();
+      updateCustomPhotosCounter();
+      renderNavigation();
+      renderCurrentView();
+    })();
+  </script>
+</body>
+</html>
