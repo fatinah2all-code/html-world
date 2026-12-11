@@ -3,7 +3,7 @@ const DATA_FILE = "gallery-data.json";
 const DEFAULT_CLASSES = [
   { id: "class-1", dayLabel: "اليوم الأول", name: "الفصل الأول (1/1)", focus: "تصميم الويب والواجهات", coverImage: "./images/class-1.png" },
   { id: "class-2", dayLabel: "اليوم الثاني", name: "الفصل الثاني (1/2)", focus: "البرمجة والتطبيقات التفاعلية", coverImage: "./images/class-2.png" },
-  { id: "class-3", dayLabel: "اليوم الثالث", name: "الفصل الثالث (1/3)", focus: "الروبوتات والمنطق الرقمي", coverImage: "./images/class-3.png" },
+{ id: "class-1", dayLabel: "اليوم الأول", name: "الفصل الأول (61)", focus: "تقنية رقمية", coverImage: "./images/01_html_web_design.png" },
   { id: "class-4", dayLabel: "اليوم الرابع", name: "الفصل الرابع (1/4)", focus: "البيانات والمحاكاة", coverImage: "./images/class-4.png" },
   { id: "class-5", dayLabel: "اليوم الخامس", name: "الفصل الخامس (1/5)", focus: "التصميم الرقمي والوسائط", coverImage: "./images/class-5.png" },
   { id: "class-6", dayLabel: "اليوم السادس", name: "الفصل السادس (1/6)", focus: "الحلول المدرسية والابتكار", coverImage: "./images/class-6.png" }
