@@ -192,3 +192,81 @@ footer p {
     font-size: 30px;
   }
 }
+
+/* =================================
+   لوحة إدارة المعلمة
+================================= */
+
+.admin-section {
+  background: #eeeaf6;
+  border-radius: 25px;
+  margin: 30px 5%;
+}
+
+.admin-form {
+  background: white;
+  max-width: 750px;
+  margin: 25px auto;
+  padding: 28px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px #21143d12;
+}
+
+.admin-form label {
+  display: block;
+  margin: 15px 0 6px;
+  color: var(--main-color);
+  font-weight: bold;
+}
+
+.admin-form input:not([type="checkbox"]),
+.admin-form textarea,
+.admin-form select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd5eb;
+  border-radius: 10px;
+  font-family: var(--main-font);
+  font-size: 15px;
+  background: #fcfbff;
+}
+
+.admin-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.admin-form input:focus,
+.admin-form textarea:focus,
+.admin-form select:focus {
+  outline: 2px solid var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.admin-form .publish-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.admin-form button {
+  margin: 8px 5px 0 0;
+}
+
+#adminMessage {
+  color: #287c70;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+@media (max-width: 550px) {
+  .admin-form {
+    padding: 18px;
+  }
+
+  .admin-form button {
+    width: 100%;
+    margin: 7px 0;
+  }
+}
