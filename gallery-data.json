@@ -3,9 +3,9 @@
     {
       "id": "class-1",
       "dayLabel": "اليوم الأول",
-      "name": "الفصل الأول (1/1)",
-      "focus": "تصميم الويب والواجهات",
-      "coverImage": ""
+      "name": "اول ثانوي (4/1)",
+      "focus": "الاحياء",
+"coverImage": "./images/04_biology.png"
     },
     {
       "id": "class-2",
