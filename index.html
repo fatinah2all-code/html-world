@@ -87,14 +87,14 @@
         <div class="header-actions">
           <button type="button" id="teacherModeBtn" class="btn btn-outline-light">وضع المعلم</button>
           <button type="button" id="visitorModeBtn" class="btn btn-outline-light hidden">وضع الزائر</button>
-          <button type="button" id="exportToGithubBtn" class="btn btn-outline-light hidden">تصدير إلى GitHub</button>
+          <button type="button" id="exportJsonBtn" class="btn btn-outline-light hidden">تصدير JSON</button>
           <button type="button" id="resetLocalBtn" class="btn btn-outline-light hidden">استعادة الافتراضي</button>
         </div>
       </div>
 
       <h1>معرض مشاريع الطالبات الرقمي</h1>
       <p class="site-subtitle">
-        منصة عرض منظمة تضم 6 فصول دراسية بواقع 8 مشاريع لكل فصل (48 مشروعاً). الزائر يشاهد فقط، والمعلم يعدّل بسرعة ويصدّر التحديث إلى GitHub.
+        منصة عرض منظمة تضم 6 فصول دراسية بواقع 8 مشاريع لكل فصل (48 مشروعاً). الزائر يشاهد فقط، والمعلم يعدّل بسرعة وبدون أي رموز أو تحقق.
       </p>
 
       <div class="stats-row">
@@ -113,7 +113,7 @@
       </div>
 
       <div id="teacherExportTip" class="export-tip hidden">
-        عند الانتهاء من تعديل الصور أو البيانات في وضع المعلم، اضغطي <strong>«تصدير إلى GitHub»</strong> لتحميل ملف <code>gallery-data.json</code> ثم ارفعيه/حدّثيه في مستودع GitHub ليظهر التغيير لجميع الزوار.
+        في وضع المعلم يمكنكِ تعديل الصور والبيانات فوراً، وعند الرغبة بنشر التعديلات للجميع اضغطي <strong>«تصدير JSON»</strong> وارفعي ملف <code>gallery-data.json</code> إلى المستودع.
       </div>
     </div>
   </header>
@@ -220,7 +220,7 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = "digital_world_teacher_state_v1";
+    const STORAGE_KEY = "digital_world_clean_state_v1";
     const EXPORT_FILENAME = "gallery-data.json";
 
     const DEFAULT_CLASSES = [
@@ -283,7 +283,7 @@
     const modeBadge = document.getElementById("modeBadge");
     const teacherModeBtn = document.getElementById("teacherModeBtn");
     const visitorModeBtn = document.getElementById("visitorModeBtn");
-    const exportToGithubBtn = document.getElementById("exportToGithubBtn");
+    const exportJsonBtn = document.getElementById("exportJsonBtn");
     const resetLocalBtn = document.getElementById("resetLocalBtn");
     const teacherExportTip = document.getElementById("teacherExportTip");
     const classesSubtitle = document.getElementById("classesSubtitle");
@@ -363,16 +363,16 @@
         modeBadge.className = "mode-pill mode-teacher";
         teacherModeBtn.classList.add("hidden");
         visitorModeBtn.classList.remove("hidden");
-        exportToGithubBtn.classList.remove("hidden");
+        exportJsonBtn.classList.remove("hidden");
         resetLocalBtn.classList.remove("hidden");
         teacherExportTip.classList.remove("hidden");
-        classesSubtitle.textContent = "اختاري فصلاً لاستعراض مشاريعه، أو اضغطي «تعديل» لتغيير الصورة والبيانات ثم «تصدير إلى GitHub».";
+        classesSubtitle.textContent = "اختاري فصلاً لاستعراض مشاريعه، أو اضغطي «تعديل» لتغيير الصورة والبيانات فوراً.";
       } else {
         modeBadge.textContent = "وضع الزائر (مشاهدة فقط)";
         modeBadge.className = "mode-pill mode-visitor";
         teacherModeBtn.classList.remove("hidden");
         visitorModeBtn.classList.add("hidden");
-        exportToGithubBtn.classList.add("hidden");
+        exportJsonBtn.classList.add("hidden");
         resetLocalBtn.classList.add("hidden");
         teacherExportTip.classList.add("hidden");
         classesSubtitle.textContent = "اختاري فصلاً لاستعراض مشاريعه الثمانية.";
@@ -564,7 +564,7 @@
       render();
     });
 
-    exportToGithubBtn.addEventListener("click", () => {
+    exportJsonBtn.addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
