@@ -1,7 +1,7 @@
 const DATA_FILE = "gallery-data.json";
 
 const DEFAULT_CLASSES = [
-  { id: "class-1", dayLabel: "اليوم الأول", name: " (4/1)اول ثانوي", focus: "الاحياء", coverImage:".images/04_biology.png" },
+  { id: "class-1", dayLabel: "اليوم الأول", name: " (4/1)اول ثانوي", focus: "الاحياء", coverImage:"./images/04_biology.png" },
   { id: "class-2", dayLabel: "اليوم الثاني", name: "اول ثانوي (1/5)", focus: "البرمجة والتطبيقات التفاعلية", coverImage:"./images/01_html_web_design.png" },
 { id: "class-3", dayLabel: "اليوم الأول", name: "اول ثانوي (61)", focus: "تقنية رقمية", coverImage:"./images/01_html_web_design.png" },
   { id: "class-4", dayLabel: "اليوم الرابع", name: "اول ثانوي (1/7)", focus: "الكيمياء", coverImage:"./images/class-4.png" },
