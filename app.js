@@ -1,4 +1,30 @@
 const DATA_FILE = "gallery-data.json";
+function renderClasses() {
+  classesGrid.innerHTML = state.classes.map(cls => {
+    const count = state.projects.filter(p => p.classId === cls.id).length;
+    const img = cls.coverImage || `./images/${cls.id}.png`;
+    const fb = fallbackSvg(cls.name, cls.dayLabel);
+
+    return `
+      <article class="class-card">
+        <div>
+          <div class="class-thumb-wrap">
+            <img src="${esc(img)}" alt="${esc(cls.name)}" data-fb="${esc(fb)}" onerror="if(this.dataset.fb&&this.src!==this.dataset.fb){this.src=this.dataset.fb;}" />
+          </div>
+          <div class="class-card-top">
+            <span class="day-pill">${esc(cls.dayLabel)}</span>
+            <span class="count-pill">${count} مشاريع</span>
+          </div>
+          <h3>${esc(cls.name)}</h3>
+          <p class="muted-text">المسار: ${esc(cls.focus)}</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-open-class="${cls.id}">
+          استعراض مشاريع ${esc(cls.name)} (${count})
+        </button>
+      </article>
+    `;
+  }).join("");
+}
 
 const DEFAULT_CLASSES = [
   { id: "class-1", dayLabel: "اليوم الأول", name: " (4/1)اول ثانوي", focus: "الاحياء", coverImage:"./images/04_biology.png" },
