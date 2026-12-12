@@ -345,6 +345,18 @@
       "url": "https://share.gemini.google/7pb1OzOTxqle"
     },
     {
+  "id": "proj-27",
+  "number": 27,
+  "classId": "class-4",
+  "className": "أول سابع (1/7)",
+  "title": "عنوان مشروع المجموعة 3",
+  "student": "أسماء طالبات المجموعة 3 — أول سابع (1/7)",
+  "tool": "Canva",
+  "description": "وصف مختصر للمشروع في مسار كيمياء 🧪.",
+  "image": "images/class7/g3.jpeg",
+  "url": "https://share.gemini.google/2GlzEsxo9IGx"
+},
+    {
       "id": "proj-33",
       "number": 33,
       "classId": "class-5",
@@ -353,6 +365,8 @@
       "student": "المجموعة 1 — أول ثامن (1/8)",
       "tool": "Canva & Web",
       "description": "مشروع تطبيقي للمجموعة 1 ضمن أول ثامن (1/8) في مسار رياضة ⚽.",
+            "image": "images/class7/g1.jpeg",
+
       "image": "./projects/class8/g1.png",
       "url": "./projects/class8/project/g1/index.html"
     },
@@ -365,6 +379,8 @@
       "student": "المجموعة 2 — أول ثامن (1/8)",
       "tool": "HTML / CSS / JS",
       "description": "مشروع تطبيقي للمجموعة 2 ضمن أول ثامن (1/8) في مسار رياضة ⚽.",
+            "image": "images/class7/g1.jpeg",
+
       "image": "./projects/class8/g2.png",
       "url": "./projects/class8/project/g2/index.html"
     },
