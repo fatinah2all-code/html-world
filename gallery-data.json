@@ -332,8 +332,7 @@
       "image": "./projects/class6/g8.png",
       "url": "./projects/class6/project/g8/index.html"
     },
-
-    {
+{
       "id": "proj-25",
       "number": 25,
       "classId": "class-4",
@@ -342,7 +341,7 @@
       "student": "أسماء طالبات المجموعة 1 — أول سابع (1/7)",
       "tool": "Canva",
       "description": "وصف مختصر للمشروع في مسار كيمياء 🧪.",
-      "image": "./images/class7/g1.jpeg",
+      "image": "images/class7/g1.jpeg",
       "url": "https://www.canva.com/example-project-1"
     },
     {
