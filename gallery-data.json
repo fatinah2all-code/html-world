@@ -341,7 +341,7 @@
       "student": "أسماء طالبات المجموعة 1 — أول سابع (1/7)",
       "tool": "Canva",
       "description": "وصف مختصر للمشروع في مسار كيمياء 🧪.",
-      "image": "images/class7/g1.jpeg",
+  "image": "images/class7/g1.jpeg",
       "url": "https://share.gemini.google/7pb1OzOTxqle"
     },
 {
@@ -623,7 +623,7 @@
       "className": "أول تاسع (1/9)",
       "title": "مشروع المجموعة 8 — أول تاسع",
       "student": "المجموعة 8 — أول تاسع (1/9)",
-      "tool": "Tinkercad",
+"tool": "HTML, CSS, JavaScript",
       "description": "مشروع تطبيقي للمجموعة 8 ضمن أول تاسع (1/9) في مسار كيمياء 🧪.",
 
    "image": "./images/class9/g6.jpeg",
