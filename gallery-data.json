@@ -332,101 +332,18 @@
       "image": "./projects/class6/g8.png",
       "url": "./projects/class6/project/g8/index.html"
     },
+
     {
       "id": "proj-25",
       "number": 25,
       "classId": "class-4",
       "className": "أول سابع (1/7)",
-      "title": "مشروع المجموعة 1 — أول سابع",
-      "student": "المجموعة 1 — أول سابع (1/7)",
-      "tool": "SPIKE Prime",
-      "description": "مشروع تطبيقي للمجموعة 1 ضمن أول سابع (1/7) في مسار كيمياء 🧪.",
+      "title": "عنوان مشروع المجموعة 1",
+      "student": "أسماء طالبات المجموعة 1 — أول سابع (1/7)",
+      "tool": "Canva",
+      "description": "وصف مختصر للمشروع في مسار كيمياء 🧪.",
       "image": "./projects/class7/g1.png",
-      "url": "./projects/class7/project/g1/index.html"
-    },
-    {
-      "id": "proj-26",
-      "number": 26,
-      "classId": "class-4",
-      "className": "أول سابع (1/7)",
-      "title": "مشروع المجموعة 2 — أول سابع",
-      "student": "المجموعة 2 — أول سابع (1/7)",
-      "tool": "Canva & Web",
-      "description": "مشروع تطبيقي للمجموعة 2 ضمن أول سابع (1/7) في مسار كيمياء 🧪.",
-      "image": "./projects/class7/g2.png",
-      "url": "./projects/class7/project/g2/index.html"
-    },
-    {
-      "id": "proj-27",
-      "number": 27,
-      "classId": "class-4",
-      "className": "أول سابع (1/7)",
-      "title": "مشروع المجموعة 3 — أول سابع",
-      "student": "المجموعة 3 — أول سابع (1/7)",
-      "tool": "HTML / CSS / JS",
-      "description": "مشروع تطبيقي للمجموعة 3 ضمن أول سابع (1/7) في مسار كيمياء 🧪.",
-      "image": "./projects/class7/g3.png",
-      "url": "./projects/class7/project/g3/index.html"
-    },
-    {
-      "id": "proj-28",
-      "number": 28,
-      "classId": "class-4",
-      "className": "أول سابع (1/7)",
-      "title": "مشروع المجموعة 4 — أول سابع",
-      "student": "المجموعة 4 — أول سابع (1/7)",
-      "tool": "MIT App Inventor",
-      "description": "مشروع تطبيقي للمجموعة 4 ضمن أول سابع (1/7) في مسار كيمياء 🧪.",
-      "image": "./projects/class7/g4.png",
-      "url": "./projects/class7/project/g4/index.html"
-    },
-    {
-      "id": "proj-29",
-      "number": 29,
-      "classId": "class-4",
-      "className": "أول سابع (1/7)",
-      "title": "مشروع المجموعة 5 — أول سابع",
-      "student": "المجموعة 5 — أول سابع (1/7)",
-      "tool": "Tinkercad",
-      "description": "مشروع تطبيقي للمجموعة 5 ضمن أول سابع (1/7) في مسار كيمياء 🧪.",
-      "image": "./projects/class7/g5.png",
-      "url": "./projects/class7/project/g5/index.html"
-    },
-    {
-      "id": "proj-30",
-      "number": 30,
-      "classId": "class-4",
-      "className": "أول سابع (1/7)",
-      "title": "مشروع المجموعة 6 — أول سابع",
-      "student": "المجموعة 6 — أول سابع (1/7)",
-      "tool": "SPIKE Prime",
-      "description": "مشروع تطبيقي للمجموعة 6 ضمن أول سابع (1/7) في مسار كيمياء 🧪.",
-      "image": "./projects/class7/g6.png",
-      "url": "./projects/class7/project/g6/index.html"
-    },
-    {
-      "id": "proj-31",
-      "number": 31,
-      "classId": "class-4",
-      "className": "أول سابع (1/7)",
-      "title": "مشروع المجموعة 7 — أول سابع",
-      "student": "المجموعة 7 — أول سابع (1/7)",
-      "tool": "Canva & Web",
-      "description": "مشروع تطبيقي للمجموعة 7 ضمن أول سابع (1/7) في مسار كيمياء 🧪.",
-      "image": "./projects/class7/g7.png",
-      "url": "./projects/class7/project/g7/index.html"
-    },
-    {
-      "id": "proj-32",
-      "number": 32,
-      "classId": "class-4",
-      "className": "أول سابع (1/7)",
-      "title": "مشروع المجموعة 8 — أول سابع",
-      "student": "المجموعة 8 — أول سابع (1/7)",
-      "tool": "HTML / CSS / JS",
-      "description": "مشروع تطبيقي للمجموعة 8 ضمن أول سابع (1/7) في مسار كيمياء 🧪.",
-      "image": "./projects/class7/g8.png",
-      "url": "./projects/class7/project/g8/index.html"
+      "url": "https://www.canva.com/example-project-1"
     },
     {
       "id": "proj-33",
