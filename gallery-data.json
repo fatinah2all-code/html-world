@@ -440,6 +440,7 @@
       "image": "./projects/class8/g8.png",
       "url": "./projects/class8/project/g8/index.html"
     },
+   
     {
       "id": "proj-41",
       "number": 41,
@@ -450,7 +451,7 @@
       "tool": "HTML / CSS / JS",
       "description": "مشروع تطبيقي للمجموعة 1 ضمن أول تاسع (1/9) في مسار كيمياء 🧪.",
       "image": "./projects/class9/g1.png",
-      "url": "./projects/class9/project/g1/index.html"
+      "url": "https://share.gemini.google/1oZw5YcER3zz"
     },
     {
       "id": "proj-42",
@@ -462,7 +463,7 @@
       "tool": "MIT App Inventor",
       "description": "مشروع تطبيقي للمجموعة 2 ضمن أول تاسع (1/9) في مسار كيمياء 🧪.",
       "image": "./projects/class9/g2.png",
-      "url": "./projects/class9/project/g2/index.html"
+      "url": "https://gemini.google.com/share/9b2444af338327f844f06442cf0a1e13?skid=e8d2952c-7434-4004-8214-a2ff20c162c9"
     },
     {
       "id": "proj-43",
@@ -474,7 +475,7 @@
       "tool": "Tinkercad",
       "description": "مشروع تطبيقي للمجموعة 3 ضمن أول تاسع (1/9) في مسار كيمياء 🧪.",
       "image": "./projects/class9/g3.png",
-      "url": "./projects/class9/project/g3/index.html"
+      "url": "https://chatgpt.com/library/share/libfile_0eccaed844a0819196032f0594597b34?account_id=personal"
     },
     {
       "id": "proj-44",
@@ -486,7 +487,7 @@
       "tool": "SPIKE Prime",
       "description": "مشروع تطبيقي للمجموعة 4 ضمن أول تاسع (1/9) في مسار كيمياء 🧪.",
       "image": "./projects/class9/g4.png",
-      "url": "./projects/class9/project/g4/index.html"
+      "url": "https://view.genially.com/6b13efb1b1c9fa8f47fde18a"
     },
     {
       "id": "proj-45",
@@ -510,7 +511,7 @@
       "tool": "HTML / CSS / JS",
       "description": "مشروع تطبيقي للمجموعة 6 ضمن أول تاسع (1/9) في مسار كيمياء 🧪.",
       "image": "./projects/class9/g6.png",
-      "url": "./projects/class9/project/g6/index.html"
+      "url": "https://canva.link/xrupdq3oiqxil8k"
     },
     {
       "id": "proj-47",
@@ -536,5 +537,6 @@
       "image": "./projects/class9/g8.png",
       "url": "./projects/class9/project/g8/index.html"
     }
+
   ]
 }
