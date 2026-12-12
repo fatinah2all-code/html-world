@@ -344,18 +344,92 @@
       "image": "images/class7/g1.jpeg",
       "url": "https://share.gemini.google/7pb1OzOTxqle"
     },
-    {
+
+{
+  "id": "proj-26",
+  "number": 26,
+  "classId": "class-4",
+  "className": "أول سابع (1/7)",
+  "title": "عنوان مشروع المجموعة 2",
+  "student": "أسماء طالبات المجموعة 2 — أول سابع (1/7)",
+  "tool": "عدّلي الأداة هنا",
+  "description": "عدّلي وصف المشروع هنا.",
+  "image": "images/class7/g2.jpeg",
+  "url": "ضعي رابط المجموعة الثانية هنا"
+},
+{
   "id": "proj-27",
   "number": 27,
   "classId": "class-4",
   "className": "أول سابع (1/7)",
   "title": "عنوان مشروع المجموعة 3",
   "student": "أسماء طالبات المجموعة 3 — أول سابع (1/7)",
-  "tool": "Canva",
-  "description": "وصف مختصر للمشروع في مسار كيمياء 🧪.",
+  "tool": "عدّلي الأداة هنا",
+  "description": "عدّلي وصف المشروع هنا.",
   "image": "images/class7/g3.jpeg",
   "url": "https://share.gemini.google/2GlzEsxo9IGx"
 },
+{
+  "id": "proj-28",
+  "number": 28,
+  "classId": "class-4",
+  "className": "أول سابع (1/7)",
+  "title": "عنوان مشروع المجموعة 4",
+  "student": "أسماء طالبات المجموعة 4 — أول سابع (1/7)",
+  "tool": "عدّلي الأداة هنا",
+  "description": "عدّلي وصف المشروع هنا.",
+  "image": "images/class7/g4.jpeg",
+  "url": "ضعي رابط المجموعة الرابعة هنا"
+},
+{
+  "id": "proj-29",
+  "number": 29,
+  "classId": "class-4",
+  "className": "أول سابع (1/7)",
+  "title": "عنوان مشروع المجموعة 5",
+  "student": "أسماء طالبات المجموعة 5 — أول سابع (1/7)",
+  "tool": "عدّلي الأداة هنا",
+  "description": "عدّلي وصف المشروع هنا.",
+  "image": "images/class7/g5.jpeg",
+  "url": "ضعي رابط المجموعة الخامسة هنا"
+},
+{
+  "id": "proj-30",
+  "number": 30,
+  "classId": "class-4",
+  "className": "أول سابع (1/7)",
+  "title": "عنوان مشروع المجموعة 6",
+  "student": "أسماء طالبات المجموعة 6 — أول سابع (1/7)",
+  "tool": "عدّلي الأداة هنا",
+  "description": "عدّلي وصف المشروع هنا.",
+  "image": "images/class7/g6.jpeg",
+  "url": "ضعي رابط المجموعة السادسة هنا"
+},
+{
+  "id": "proj-31",
+  "number": 31,
+  "classId": "class-4",
+  "className": "أول سابع (1/7)",
+  "title": "عنوان مشروع المجموعة 7",
+  "student": "أسماء طالبات المجموعة 7 — أول سابع (1/7)",
+  "tool": "عدّلي الأداة هنا",
+  "description": "عدّلي وصف المشروع هنا.",
+  "image": "images/class7/g7.jpeg",
+  "url": "ضعي رابط المجموعة السابعة هنا"
+},
+{
+  "id": "proj-32",
+  "number": 32,
+  "classId": "class-4",
+  "className": "أول سابع (1/7)",
+  "title": "عنوان مشروع المجموعة 8",
+  "student": "أسماء طالبات المجموعة 8 — أول سابع (1/7)",
+  "tool": "عدّلي الأداة هنا",
+  "description": "عدّلي وصف المشروع هنا.",
+  "image": "images/class7/g8.jpeg",
+  "url": "ضعي رابط المجموعة الثامنة هنا"
+}
+
     {
       "id": "proj-33",
       "number": 33,
