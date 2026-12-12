@@ -13,7 +13,7 @@
       "dayLabel": "اليوم الثاني",
       "name": "الفصل الثاني (1/2)",
       "focus": "منوع",
-      "coverImage": ""
+"coverImage": "./images/01_html_web_design.png"    },
     },
     {
       "id": "class-3",
@@ -26,21 +26,21 @@
       "dayLabel": "اليوم الرابع",
       "name": "الفصل الرابع (1/4)",
       "focus": "الكيمياء",
-      "coverImage": ""
+"coverImage": "./images/01_html_web_design.png"    },
     },
     {
       "id": "class-5",
       "dayLabel": "اليوم الخامس",
       "name": "الفصل الخامس (1/5)",
       "focus": "الرياضة",
-      "coverImage": ""
+"coverImage": "./images/01_html_web_design.png"    },
     },
     {
       "id": "class-6",
       "dayLabel": "اليوم السادس",
       "name": "الفصل السادس (1/6)",
       "focus": "الكيمياء",
-      "coverImage": ""
+"coverImage": "./images/01_html_web_design.png"    },
     }
   ],
   "projects": [
