@@ -1,41 +1,41 @@
 {
   
   "classes": [
-    {//14
+    {
       "id": "class-1",
       "dayLabel": "اليوم الأول",
       "name": "اول ثانوي (4/1)",
       "focus": "الاحياء",
 "coverImage": "./images/04_biology.png"
     },
-    {//15
+    {
       "id": "class-2",
       "dayLabel": "اليوم الثاني",
       "name": "الفصل الثاني (1/2)",
       "focus": "منوع",
       "coverImage": ""
     },
-    {//16
+    {
       "id": "class-3",
       "dayLabel": "اليوم الثالث",
       "name": "اول ثانوي سادس",
       "focus": "التقنية الرقمية",
 "coverImage": "./images/01_html_web_design.png"    },
-    {//17
+    {
       "id": "class-4",
       "dayLabel": "اليوم الرابع",
       "name": "الفصل الرابع (1/4)",
       "focus": "الكيمياء",
       "coverImage": ""
     },
-    {//18
+    {
       "id": "class-5",
       "dayLabel": "اليوم الخامس",
       "name": "الفصل الخامس (1/5)",
       "focus": "الرياضة",
       "coverImage": ""
     },
-    {//19
+    {
       "id": "class-6",
       "dayLabel": "اليوم السادس",
       "name": "الفصل السادس (1/6)",
