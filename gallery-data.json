@@ -476,7 +476,7 @@
       "student": "المجموعة 3 — أول تاسع (1/9)",
       "tool": "Tinkercad",
       "description": "مشروع تطبيقي للمجموعة 3 ضمن أول تاسع (1/9) في مسار كيمياء 🧪.",
-      "image": "./projects/class9/g3.png",
+            "image": "./images/class9/g1.jpeg",
       "url": "https://chatgpt.com/library/share/libfile_0eccaed844a0819196032f0594597b34?account_id=personal"
     },
     {
@@ -488,7 +488,7 @@
       "student": "المجموعة 4 — أول تاسع (1/9)",
       "tool": "SPIKE Prime",
       "description": "مشروع تطبيقي للمجموعة 4 ضمن أول تاسع (1/9) في مسار كيمياء 🧪.",
-      "image": "./projects/class9/g4.png",
+            "image": "./images/class9/g2.jpeg",
       "url": "https://view.genially.com/6b13efb1b1c9fa8f47fde18a"
     },
     {
@@ -500,7 +500,7 @@
       "student": "المجموعة 5 — أول تاسع (1/9)",
       "tool": "Canva & Web",
       "description": "مشروع تطبيقي للمجموعة 5 ضمن أول تاسع (1/9) في مسار كيمياء 🧪.",
-      "image": "./projects/class9/g5.png",
+            "image": "./images/class9/g3.jpeg",
       "url": "./projects/class9/project/g5/index.html"
     },
     {
@@ -512,7 +512,7 @@
       "student": "المجموعة 6 — أول تاسع (1/9)",
       "tool": "HTML / CSS / JS",
       "description": "مشروع تطبيقي للمجموعة 6 ضمن أول تاسع (1/9) في مسار كيمياء 🧪.",
-      "image": "./projects/class9/g6.png",
+            "image": "./images/class9/g4.jpeg",
       "url": "https://canva.link/xrupdq3oiqxil8k"
     },
     {
@@ -524,7 +524,7 @@
       "student": "المجموعة 7 — أول تاسع (1/9)",
       "tool": "MIT App Inventor",
       "description": "مشروع تطبيقي للمجموعة 7 ضمن أول تاسع (1/9) في مسار كيمياء 🧪.",
-      "image": "./projects/class9/g7.png",
+            "image": "./images/class9/g5.jpeg",
       "url": "./projects/class9/project/g7/index.html"
     },
     {
@@ -536,8 +536,9 @@
       "student": "المجموعة 8 — أول تاسع (1/9)",
       "tool": "Tinkercad",
       "description": "مشروع تطبيقي للمجموعة 8 ضمن أول تاسع (1/9) في مسار كيمياء 🧪.",
+
    "image": "./images/class9/g6.jpeg",
-      "url": "./projects/class9/project/g8/index.html"
+      "url": "https://canva.link/xrupdq3oiqxil8k"
     }
 
   ]
