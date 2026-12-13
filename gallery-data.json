@@ -403,7 +403,7 @@
   "description": "وصف مشروع المجموعة 6.",
   "image": "images/class7/g6.jpeg",
   "url": "https://share.gemini.google/7pb1OzOTxqle"
-}
+},
 {
   "id": "proj-31",
   "number": 31,
@@ -427,7 +427,7 @@
   "description": "عدّلي وصف المشروع هنا.",
   "image": "images/class7/g8.jpeg",
   "url": "ضعي رابط المجموعة الثامنة هنا"
-}
+},
 
     {
       "id": "proj-33",
@@ -439,8 +439,6 @@
       "tool": "Canva & Web",
       "description": "مشروع تطبيقي للمجموعة 1 ضمن أول ثامن (1/8) في مسار رياضة ⚽.",
             "image": "images/class7/g1.jpeg",
-
-      "image": "./projects/class8/g1.png",
       "url": "./projects/class8/project/g1/index.html"
     },
     {
@@ -454,7 +452,6 @@
       "description": "مشروع تطبيقي للمجموعة 2 ضمن أول ثامن (1/8) في مسار رياضة ⚽.",
             "image": "images/class7/g1.jpeg",
 
-      "image": "./projects/class8/g2.png",
       "url": "./projects/class8/project/g2/index.html"
     },
     {
@@ -540,7 +537,6 @@
       "tool": "HTML / CSS / JS",
       "description": "مشروع تطبيقي للمجموعة 1 ضمن أول تاسع (1/9) في مسار كيمياء 🧪.",
       "image": "./images/class9/g1.jpeg",
- "image": "./images/class9/g1.jpeg",
       
       "url": "https://share.gemini.google/1oZw5YcER3zz"
     },
