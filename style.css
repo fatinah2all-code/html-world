@@ -414,3 +414,314 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+/* =====================================
+   RESPONSIVE DESIGN - HTML WORLD
+   تصميم متجاوب لجميع أحجام الشاشات
+===================================== */
+
+/* منع تجاوز حدود الشاشة */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+/* الصور */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* الحاوية الرئيسية */
+.container {
+  width: min(1200px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+/* العنوان الرئيسي */
+.site-header {
+  padding: clamp(20px, 4vw, 40px) 0;
+}
+
+.site-header h1 {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1.4;
+}
+
+.site-subtitle {
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+}
+
+/* إحصائيات المعرض */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(150px, 100%), 1fr)
+  );
+  gap: 12px;
+}
+
+/* بطاقات الفصول */
+.classes-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(280px, 100%), 1fr)
+  );
+  gap: clamp(12px, 2vw, 22px);
+  align-items: stretch;
+}
+
+.class-card {
+  min-width: 0;
+  height: 100%;
+}
+
+.class-card h3,
+.project-title {
+  overflow-wrap: anywhere;
+}
+
+/* صور الفصول */
+.class-thumb-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.class-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* تفاصيل الفصل */
+.class-banner {
+  min-width: 0;
+  width: 100%;
+}
+
+.class-banner > * {
+  min-width: 0;
+}
+
+.quick-class-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quick-nav-btn {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* مربع البحث */
+.search-box {
+  width: 100%;
+  max-width: 340px;
+  min-width: 0;
+}
+
+.search-input {
+  width: 100%;
+  min-width: 0;
+}
+
+/* شبكة المشاريع */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(250px, 100%), 1fr)
+  );
+  gap: clamp(12px, 2vw, 20px);
+  align-items: stretch;
+}
+
+/* بطاقة المشروع */
+.project-card {
+  min-width: 0;
+  height: 100%;
+}
+
+.project-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.project-meta {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.project-title {
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  line-height: 1.5;
+}
+
+.student-name,
+.project-desc {
+  overflow-wrap: anywhere;
+}
+
+/* صور المشاريع */
+.project-thumb-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.project-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* الأزرار */
+.btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.project-actions {
+  width: 100%;
+}
+
+.project-actions .btn {
+  width: 100%;
+}
+
+/* =====================================
+   الأجهزة اللوحية
+===================================== */
+
+@media (max-width: 768px) {
+
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .main-content {
+    padding: 24px 0 36px;
+  }
+
+  .classes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .class-banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box {
+    max-width: 100%;
+  }
+
+}
+
+/* =====================================
+   الجوال
+===================================== */
+
+@media (max-width: 540px) {
+
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  .site-header {
+    padding: 22px 0;
+  }
+
+  .site-header h1 {
+    font-size: 1.55rem;
+  }
+
+  .stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .classes-grid,
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .class-card {
+    padding: 14px;
+  }
+
+  .project-body {
+    padding: 12px;
+  }
+
+  .class-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .project-meta {
+    font-size: 0.76rem;
+  }
+
+  .quick-class-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-nav-btn {
+    width: 100%;
+    font-size: 0.78rem;
+  }
+
+  .section-head h2 {
+    font-size: 1.3rem;
+  }
+
+  .main-content {
+    padding: 20px 0 30px;
+  }
+
+  .class-banner {
+    padding: 14px;
+  }
+
+}
+
+/* الشاشات الصغيرة جدًا */
+@media (max-width: 360px) {
+
+  .container {
+    width: calc(100% - 18px);
+  }
+
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    padding: 9px 10px;
+    font-size: 0.85rem;
+  }
+
+}
