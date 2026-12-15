@@ -725,3 +725,80 @@ img {
   }
 
 }
+
+/* توحيد عرض صفحات مشاريع الطالبات */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  font-family: "Tajawal", sans-serif;
+}
+
+/* الصور */
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+/* الحاوية الرئيسية */
+.container,
+.wrapper,
+.main-container {
+  width: min(1200px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+/* العناوين */
+h1 {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1.35;
+}
+
+h2 {
+  font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+}
+
+p {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* الصور */
+img {
+  height: auto;
+  object-fit: contain;
+}
+
+/* الجداول */
+table {
+  max-width: 100%;
+  border-collapse: collapse;
+}
+
+/* الهواتف */
+@media (max-width: 600px) {
+  .container,
+  .wrapper,
+  .main-container {
+    width: calc(100% - 20px);
+  }
+
+  button,
+  a {
+    max-width: 100%;
+  }
+}
