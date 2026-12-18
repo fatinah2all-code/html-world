@@ -49,193 +49,192 @@
       "number": 1,
       "classId": "class-1",
       "className": "أول رابع (1/4)",
-      "title": "الرخويات",
-      "student": "مريم القعيمي، ريسان الشامي، روان الناصر، أبرار النويحل، لطيفة الدولان، فاطمة الدحيلان",
-      "tool": "HTML",
-      "description": "مشروع تفاعلي للتعرف على الرخويات وخصائصها.",
-      "image": "./images/class4/g1.png",
-      "url": "https://share.gemini.google/Ju6t2QTnpf9x"
+      "title": "مشروع المجموعة 1 — أول رابع",
+      "student": "المجموعة 1 — أول رابع (1/4)",
+      "tool": "HTML / CSS / JS",
+      "description": "مشروع تطبيقي للمجموعة 1 ضمن أول رابع (1/4) في مسار أحياء 🧬.",
+      "image": "./projects/class4/g1.png",
+      "url": "./projects/class4/project/g1/index.html"
     },
     {
       "id": "proj-2",
       "number": 2,
       "classId": "class-1",
       "className": "أول رابع (1/4)",
-      "title": "خصائص الحيوانات",
-      "student": "رقية الأحمد، مزون العيسى، أماسي القطيفي، مريم العتيق، فاطمة السماعيل، فاطمة العفاري، منال الفارس",
-      "tool": "HTML",
-      "description": "مشروع تفاعلي للتعرف على خصائص الحيوانات.",
-      "image": "./images/class4/g2.png",
-      "url": "https://share.gemini.google/lyibl4lCyrFr"
+      "title": "مشروع المجموعة 2 — أول رابع",
+      "student": "المجموعة 2 — أول رابع (1/4)",
+      "tool": "MIT App Inventor",
+      "description": "مشروع تطبيقي للمجموعة 2 ضمن أول رابع (1/4) في مسار أحياء 🧬.",
+      "image": "./projects/class4/g2.png",
+      "url": "./projects/class4/project/g2/index.html"
     },
     {
       "id": "proj-3",
       "number": 3,
       "classId": "class-1",
       "className": "أول رابع (1/4)",
-      "title": "مستويات التصنيف",
-      "student": "دانية الناصر، زينب الدخلان، عايشة الوسمي، لما العبيد، سارة التريكي",
-      "tool": "HTML",
-      "description": "مشروع تفاعلي للتعرف على مستويات التصنيف.",
-      "image": "./images/class4/g3.png",
-      "url": "https://gemini.google.com/share/9da9b01bed310dd6ave3966c52e0aec?skid=84c49d2a-835c-4f4b-85e9-2f7b04f23a89"
+      "title": "مشروع المجموعة 3 — أول رابع",
+      "student": "المجموعة 3 — أول رابع (1/4)",
+      "tool": "Tinkercad",
+      "description": "مشروع تطبيقي للمجموعة 3 ضمن أول رابع (1/4) في مسار أحياء 🧬.",
+      "image": "./projects/class4/g3.png",
+      "url": "./projects/class4/project/g3/index.html"
     },
     {
       "id": "proj-4",
       "number": 4,
       "classId": "class-1",
       "className": "أول رابع (1/4)",
-      "title": "الطلائعيات",
-      "student": "ريفال الدوسري، سارة الدوسري، نورة الدوسري، نورة المري، شادن الوسمي، زينب اليوسف",
-      "tool": "HTML",
-      "description": "مشروع تفاعلي للتعرف على مملكة الطلائعيات.",
-      "image": "./images/class4/g4.png",
-      "url": "./images/class4/الطلائعيات.html"
+      "title": "مشروع المجموعة 4 — أول رابع",
+      "student": "المجموعة 4 — أول رابع (1/4)",
+      "tool": "SPIKE Prime",
+      "description": "مشروع تطبيقي للمجموعة 4 ضمن أول رابع (1/4) في مسار أحياء 🧬.",
+      "image": "./projects/class4/g4.png",
+      "url": "./projects/class4/project/g4/index.html"
     },
     {
       "id": "proj-5",
       "number": 5,
       "classId": "class-1",
       "className": "أول رابع (1/4)",
-      "title": "منصة الأحياء التفاعلية",
-      "student": "فاطمة العمران، نوف الهاجري، أصايل الراجح، ليان الثنيان، ليان الغريب، فاطمة الحجي",
-      "tool": "HTML",
-      "description": "منصة تفاعلية للتعلم واستكشاف موضوعات الأحياء.",
-      "image": "./images/class4/g5.png",
-      "url": "https://share.google/aimode/gW3ymaDb9L3Dee2KC"
+      "title": "مشروع المجموعة 5 — أول رابع",
+      "student": "المجموعة 5 — أول رابع (1/4)",
+      "tool": "Canva & Web",
+      "description": "مشروع تطبيقي للمجموعة 5 ضمن أول رابع (1/4) في مسار أحياء 🧬.",
+      "image": "./projects/class4/g5.png",
+      "url": "./projects/class4/project/g5/index.html"
     },
     {
       "id": "proj-6",
       "number": 6,
       "classId": "class-1",
       "className": "أول رابع (1/4)",
-      "title": "غرفة الهروب",
-      "student": "ليان العلي، دانة المزهر، ريهام الحراجين، زهراء السلامين، رواسي الشمري",
-      "tool": "HTML",
-      "description": "غرفة هروب تعليمية تفاعلية.",
-      "image": "./images/class4/g6.png",
-      "url": "https://share.google/3akQraNBJfeY"
+      "title": "مشروع المجموعة 6 — أول رابع",
+      "student": "المجموعة 6 — أول رابع (1/4)",
+      "tool": "HTML / CSS / JS",
+      "description": "مشروع تطبيقي للمجموعة 6 ضمن أول رابع (1/4) في مسار أحياء 🧬.",
+      "image": "./projects/class4/g6.png",
+      "url": "./projects/class4/project/g6/index.html"
     },
     {
       "id": "proj-7",
       "number": 7,
       "classId": "class-1",
       "className": "أول رابع (1/4)",
-      "title": "مشروع المجموعة السابعة",
-      "student": "جوان الحويل، ليان العلي، ريفال الدوسري",
-      "tool": "HTML",
-      "description": "مشروع المجموعة السابعة.",
-      "image": "./images/class4/g7.png",
-      "url": "https://share.google/aimode/gW3ymaDb9L3Dee2KC"
+      "title": "مشروع المجموعة 7 — أول رابع",
+      "student": "المجموعة 7 — أول رابع (1/4)",
+      "tool": "MIT App Inventor",
+      "description": "مشروع تطبيقي للمجموعة 7 ضمن أول رابع (1/4) في مسار أحياء 🧬.",
+      "image": "./projects/class4/g7.png",
+      "url": "./projects/class4/project/g7/index.html"
     },
     {
       "id": "proj-8",
       "number": 8,
       "classId": "class-1",
       "className": "أول رابع (1/4)",
-      "title": "الطلائعيات",
-      "student": "فاطمة الغويدري، نورة الدوسري، زينب اليوسف، سارة الدوسري، شادن الوسمي، نورة المري",
-      "tool": "HTML",
-      "description": "مشروع تفاعلي للتعرف على مملكة الطلائعيات.",
-      "image": "./images/class4/g8.png",
-      "url": "https://sites.google.com/u/0/d/1blF2mDBsHY-YC4z"
-    },
-    {
-      "id": "proj-9",
-      "number": 9,
-      "classId": "class-2",
-      "className": "أول خامس (1/5)",
-      "title": "مشروع المجموعة 1 — أول خامس",
-      "student": "المجموعة 1 — أول خامس (1/5)",
-      "tool": "Gemini",
-      "description": "مشروع رقمي إبداعي من تنفيذ طالبات أول خامس.",
-      "image": "./images/class5/g1.png",
-      "url": "https://share.gemini.google/lldl6NHwMH1G"
-    },
-    {
-      "id": "proj-10",
-      "number": 10,
-      "classId": "class-2",
-      "className": "أول خامس (1/5)",
-      "title": "مشروع المجموعة 2 — أول خامس",
-      "student": "نوره المصباح، الجوهرة المسيلط، لمى الفهيد",
-      "tool": "Gemini",
-      "description": "مشروع رقمي إبداعي من تنفيذ الطالبات.",
-      "image": "./images/class5/g2.png",
-      "url": "https://share.gemini.google/4fXvB5LW6JDM"
-    },
-    {
-      "id": "proj-11",
-      "number": 11,
-      "classId": "class-2",
-      "className": "أول خامس (1/5)",
-      "title": "مشروع المجموعة 3 — أول خامس",
-      "student": "المجموعة 3 — أول خامس (1/5)",
-      "tool": "Gemini",
-      "description": "مشروع رقمي إبداعي من تنفيذ طالبات أول خامس.",
-      "image": "./images/class5/g3.png",
-      "url": "https://share.gemini.google/g2BHv8dmJ5FK"
-    },
-    {
-      "id": "proj-12",
-      "number": 12,
-      "classId": "class-2",
-      "className": "أول خامس (1/5)",
-      "title": "مشروع المجموعة 4 — أول خامس",
-      "student": "المجموعة 4 — أول خامس (1/5)",
-      "tool": "Gemini",
-      "description": "مشروع رقمي إبداعي من تنفيذ طالبات أول خامس.",
-      "image": "./images/class5/g4.png",
-      "url": "https://share.gemini.google/a98eQ07ameYZ"
-    },
-    {
-      "id": "proj-13",
-      "number": 13,
-      "classId": "class-2",
-      "className": "أول خامس (1/5)",
-      "title": "مشروع المجموعة 5 — أول خامس",
-      "student": "حنان العنزي، لجين الهلال، فرح الشمري، عايشه الحمد، الجوري الحمد، رقيه العوض",
-      "tool": "Google Sites",
-      "description": "مشروع رقمي إبداعي من تنفيذ طالبات أول خامس.",
-      "image": "./images/class5/g5.png",
-      "url": "https://sites.google.com/view/pin-hiya/full-page-embed"
-    },
-    {
-      "id": "proj-14",
-      "number": 14,
-      "classId": "class-2",
-      "className": "أول خامس (1/5)",
-      "title": "رحلة المعرفة",
-      "student": "المجموعة 6 — أول خامس (1/5)",
-      "tool": "Gemini",
-      "description": "رحلة المعرفة — مشروع رقمي من تنفيذ طالبات أول خامس.",
-      "image": "./images/class5/g6.png",
-      "url": "https://share.gemini.google/n2EwEjKsIJqv"
-    },
-    {
-      "id": "proj-15",
-      "number": 15,
-      "classId": "class-2",
-      "className": "أول خامس (1/5)",
-      "title": "مشروع المجموعة 7 — أول خامس",
-      "student": "شيماء الناجم، فاطمة السلمان، غالية الكاظم، لمى الفهيد، زهراء البوشفيع",
-      "tool": "Gemini",
-      "description": "مشروع رقمي إبداعي من تنفيذ طالبات أول خامس.",
-      "image": "./images/class5/g7.png",
-      "url": "https://share.gemini.google/q22Gf6oo1WDj"
-    },
-    {
-      "id": "proj-16",
-      "number": 16,
-      "classId": "class-2",
-      "className": "أول خامس (1/5)",
-      "title": "مشروع المجموعة 8 — أول خامس",
-      "student": "ريماس",
-      "tool": "Gemini",
-      "description": "مشروع رقمي إبداعي من تنفيذ طالبات أول خامس.",
-      "image": "./images/class5/g8.png",
-      "url": "https://share.gemini.google/340Kd6AuN1r6"
-    },
+      "title": "مشروع المجموعة 8 — أول رابع",
+      "student": "المجموعة 8 — أول رابع (1/4)",
+      "tool": "Tinkercad",
+      "description": "مشروع تطبيقي للمجموعة 8 ضمن أول رابع (1/4) في مسار أحياء 🧬.",
+      "image": "./projects/class4/g8.png",
+      "url": "./projects/class4/project/g8/index.html"
+    },{
+  "id": "proj-9",
+  "number": 9,
+  "classId": "class-2",
+  "className": "أول خامس (1/5)",
+  "title": "مشروع المجموعة 1 — أول خامس",
+  "student": "المجموعة 1 — أول خامس (1/5)",
+  "tool": "Gemini",
+  "description": "مشروع رقمي إبداعي من تنفيذ طالبات أول خامس.",
+  "image": "./images/class5/g1.png",
+  "url": "https://share.gemini.google/lldl6NHwMH1G"
+},
+{
+  "id": "proj-10",
+  "number": 10,
+  "classId": "class-2",
+  "className": "أول خامس (1/5)",
+  "title": "مشروع المجموعة 2 — أول خامس",
+  "student": "نوره المصباح، الجوهرة المسيلط، لمى الفهيد",
+  "tool": "Gemini",
+  "description": "مشروع رقمي إبداعي من تنفيذ الطالبات.",
+  "image": "./images/class5/g2.png",
+  "url": "https://share.gemini.google/4fXvB5LW6JDM"
+},
+{
+  "id": "proj-11",
+  "number": 11,
+  "classId": "class-2",
+  "className": "أول خامس (1/5)",
+  "title": "مشروع المجموعة 3 — أول خامس",
+  "student": "المجموعة 3 — أول خامس (1/5)",
+  "tool": "Gemini",
+  "description": "مشروع رقمي إبداعي من تنفيذ طالبات أول خامس.",
+  "image": "./images/class5/g3.png",
+  "url": "https://share.gemini.google/g2BHv8dmJ5FK"
+},
+{
+  "id": "proj-12",
+  "number": 12,
+  "classId": "class-2",
+  "className": "أول خامس (1/5)",
+  "title": "مشروع المجموعة 4 — أول خامس",
+  "student": "المجموعة 4 — أول خامس (1/5)",
+  "tool": "Gemini",
+  "description": "مشروع رقمي إبداعي من تنفيذ طالبات أول خامس.",
+  "image": "./images/class5/g4.png",
+  "url": "https://share.gemini.google/a98eQ07ameYZ"
+},
+{
+  "id": "proj-13",
+  "number": 13,
+  "classId": "class-2",
+  "className": "أول خامس (1/5)",
+  "title": "مشروع المجموعة 5 — أول خامس",
+  "student": "حنان العنزي، لجين الهلال، فرح الشمري، عايشه الحمد، الجوري الحمد، رقيه العوض",
+  "tool": "Google Sites",
+  "description": "مشروع رقمي إبداعي من تنفيذ طالبات أول خامس.",
+  "image": "./images/class5/g5.png",
+  "url": "https://sites.google.com/view/pin-hiya/full-page-embed"
+},
+{
+  "id": "proj-14",
+  "number": 14,
+  "classId": "class-2",
+  "className": "أول خامس (1/5)",
+  "title": "رحلة المعرفة",
+  "student": "المجموعة 6 — أول خامس (1/5)",
+  "tool": "Gemini",
+  "description": "رحلة المعرفة — مشروع رقمي من تنفيذ طالبات أول خامس.",
+  "image": "./images/class5/g6.png",
+  "url": "https://share.gemini.google/n2EwEjKsIJqv"
+},
+{
+  "id": "proj-15",
+  "number": 15,
+  "classId": "class-2",
+  "className": "أول خامس (1/5)",
+  "title": "مشروع المجموعة 7 — أول خامس",
+  "student": "شيماء الناجم، فاطمة السلمان، غالية الكاظم، لمى الفهيد، زهراء البوشفيع",
+  "tool": "Gemini",
+  "description": "مشروع رقمي إبداعي من تنفيذ طالبات أول خامس.",
+  "image": "./images/class5/g7.png",
+  "url": "https://share.gemini.google/q22Gf6oo1WDj"
+},
+{
+  "id": "proj-16",
+  "number": 16,
+  "classId": "class-2",
+  "className": "أول خامس (1/5)",
+  "title": "مشروع المجموعة 8 — أول خامس",
+  "student": "ريماس",
+  "tool": "Gemini",
+  "description": "مشروع رقمي إبداعي من تنفيذ طالبات أول خامس.",
+  "image": "./images/class5/g8.png",
+  "url": "https://share.gemini.google/340Kd6AuN1r6"
+},
     {
       "id": "proj-20",
       "number": 20,
@@ -295,8 +294,7 @@
       "description": "مشروع تطبيقي للمجموعة 8 ضمن أول سادس (1/6) في مسار حاسب 💻.",
       "image": "./projects/class6/g8.png",
       "url": "./projects/class6/project/g8/index.html"
-    },
-    {
+    },    {
       "id": "proj-25",
       "number": 25,
       "classId": "class-4",
@@ -392,6 +390,7 @@
       "image": "images/class7/g8.jpeg",
       "url": ""
     },
+
     {
       "id": "proj-33",
       "number": 33,
@@ -401,8 +400,8 @@
       "student": "المجموعة 1 — أول ثامن (1/8)",
       "tool": "Canva & Web",
       "description": "مشروع تطبيقي للمجموعة 1 ضمن أول ثامن (1/8) في مسار رياضة ⚽.",
-      "image": "./images/class8/g1.png",
-      "url": "https://share.gemini.google/kVT3CMztFcSa"
+            "image": "images/class7/g1.jpeg",
+      "url": "./projects/class8/project/g1/index.html"
     },
     {
       "id": "proj-34",
@@ -413,8 +412,9 @@
       "student": "المجموعة 2 — أول ثامن (1/8)",
       "tool": "HTML / CSS / JS",
       "description": "مشروع تطبيقي للمجموعة 2 ضمن أول ثامن (1/8) في مسار رياضة ⚽.",
-      "image": "./images/class8/g2.png",
-      "url": "https://share.gemini.google/I6QYHHDRzfGM"
+            "image": "images/class7/g1.jpeg",
+
+      "url": "./projects/class8/project/g2/index.html"
     },
     {
       "id": "proj-35",
@@ -425,8 +425,8 @@
       "student": "المجموعة 3 — أول ثامن (1/8)",
       "tool": "MIT App Inventor",
       "description": "مشروع تطبيقي للمجموعة 3 ضمن أول ثامن (1/8) في مسار رياضة ⚽.",
-      "image": "./images/class8/g3.png",
-      "url": ""
+      "image": "./projects/class8/g3.png",
+      "url": "./projects/class8/project/g3/index.html"
     },
     {
       "id": "proj-36",
@@ -437,8 +437,8 @@
       "student": "المجموعة 4 — أول ثامن (1/8)",
       "tool": "Tinkercad",
       "description": "مشروع تطبيقي للمجموعة 4 ضمن أول ثامن (1/8) في مسار رياضة ⚽.",
-      "image": "./images/class8/g4.png",
-      "url": "https://share.gemini.google/Y6AnMgl6RYuS"
+      "image": "./projects/class8/g4.png",
+      "url": "./projects/class8/project/g4/index.html"
     },
     {
       "id": "proj-37",
@@ -449,8 +449,8 @@
       "student": "المجموعة 5 — أول ثامن (1/8)",
       "tool": "SPIKE Prime",
       "description": "مشروع تطبيقي للمجموعة 5 ضمن أول ثامن (1/8) في مسار رياضة ⚽.",
-      "image": "./images/class8/g5.png",
-      "url": "https://gemini.google.com/share/ec061ffd5d0730ee936d32b06299ba0c?skid=070de44a-44a0-4992-b010-773caac4ea2f"
+      "image": "./projects/class8/g5.png",
+      "url": "./projects/class8/project/g5/index.html"
     },
     {
       "id": "proj-38",
@@ -461,8 +461,8 @@
       "student": "المجموعة 6 — أول ثامن (1/8)",
       "tool": "Canva & Web",
       "description": "مشروع تطبيقي للمجموعة 6 ضمن أول ثامن (1/8) في مسار رياضة ⚽.",
-      "image": "./images/class8/g6.png",
-      "url": "https://kaput-giant-v49k9.ship.place/"
+      "image": "./projects/class8/g6.png",
+      "url": "./projects/class8/project/g6/index.html"
     },
     {
       "id": "proj-39",
@@ -473,8 +473,8 @@
       "student": "المجموعة 7 — أول ثامن (1/8)",
       "tool": "HTML / CSS / JS",
       "description": "مشروع تطبيقي للمجموعة 7 ضمن أول ثامن (1/8) في مسار رياضة ⚽.",
-      "image": "./images/class8/g7.png",
-      "url": ""
+      "image": "./projects/class8/g7.png",
+      "url": "./projects/class8/project/g7/index.html"
     },
     {
       "id": "proj-40",
@@ -485,9 +485,10 @@
       "student": "المجموعة 8 — أول ثامن (1/8)",
       "tool": "MIT App Inventor",
       "description": "مشروع تطبيقي للمجموعة 8 ضمن أول ثامن (1/8) في مسار رياضة ⚽.",
-      "image": "./images/class8/g8.png",
-      "url": ""
+      "image": "./projects/class8/g8.png",
+      "url": "./projects/class8/project/g8/index.html"
     },
+   
     {
       "id": "proj-41",
       "number": 41,
@@ -498,6 +499,7 @@
       "tool": "HTML / CSS / JS",
       "description": "مشروع تطبيقي للمجموعة 1 ضمن أول تاسع (1/9) في مسار كيمياء 🧪.",
       "image": "./images/class9/g1.jpeg",
+      
       "url": "https://share.gemini.google/1oZw5YcER3zz"
     },
     {
@@ -521,7 +523,7 @@
       "student": "المجموعة 3 — أول تاسع (1/9)",
       "tool": "Tinkercad",
       "description": "مشروع تطبيقي للمجموعة 3 ضمن أول تاسع (1/9) في مسار كيمياء 🧪.",
-      "image": "./images/class9/g1.jpeg",
+            "image": "./images/class9/g1.jpeg",
       "url": "https://chatgpt.com/library/share/libfile_0eccaed844a0819196032f0594597b34?account_id=personal"
     },
     {
@@ -533,7 +535,7 @@
       "student": "المجموعة 4 — أول تاسع (1/9)",
       "tool": "SPIKE Prime",
       "description": "مشروع تطبيقي للمجموعة 4 ضمن أول تاسع (1/9) في مسار كيمياء 🧪.",
-      "image": "./images/class9/g2.jpeg",
+            "image": "./images/class9/g2.jpeg",
       "url": "https://view.genially.com/6b13efb1b1c9fa8f47fde18a"
     },
     {
@@ -545,7 +547,7 @@
       "student": "المجموعة 5 — أول تاسع (1/9)",
       "tool": "Canva & Web",
       "description": "مشروع تطبيقي للمجموعة 5 ضمن أول تاسع (1/9) في مسار كيمياء 🧪.",
-      "image": "./images/class9/g3.jpeg",
+            "image": "./images/class9/g3.jpeg",
       "url": "./projects/class9/project/g5/index.html"
     },
     {
@@ -557,7 +559,7 @@
       "student": "المجموعة 6 — أول تاسع (1/9)",
       "tool": "HTML / CSS / JS",
       "description": "مشروع تطبيقي للمجموعة 6 ضمن أول تاسع (1/9) في مسار كيمياء 🧪.",
-      "image": "./images/class9/g4.jpeg",
+            "image": "./images/class9/g4.jpeg",
       "url": "https://view.genially.com/6b13efb1b1c9fa8f47fde18a"
     },
     {
@@ -569,7 +571,7 @@
       "student": "المجموعة 7 — أول تاسع (1/9)",
       "tool": "MIT App Inventor",
       "description": "مشروع تطبيقي للمجموعة 7 ضمن أول تاسع (1/9) في مسار كيمياء 🧪.",
-      "image": "./images/class9/g5.jpeg",
+            "image": "./images/class9/g5.jpeg",
       "url": "./projects/class9/project/g7/index.html"
     },
     {
@@ -579,10 +581,12 @@
       "className": "أول تاسع (1/9)",
       "title": "مشروع المجموعة 8 — أول تاسع",
       "student": "المجموعة 8 — أول تاسع (1/9)",
-      "tool": "HTML, CSS, JavaScript",
+"tool": "HTML, CSS, JavaScript",
       "description": "مشروع تطبيقي للمجموعة 8 ضمن أول تاسع (1/9) في مسار كيمياء 🧪.",
-      "image": "./images/class9/g6.jpeg",
+
+   "image": "./images/class9/g6.jpeg",
       "url": "https://canva.link/xrupdq3oiqxil8k"
     }
+
   ]
 }
