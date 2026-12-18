@@ -6,48 +6,12 @@ const DATA_FILE = "gallery-data.json";
 // ========================================
 
 const DEFAULT_CLASSES = [
-  {
-    id: "class-1",
-    dayLabel: "اليوم الأول",
-    name: " (4/1)اول ثانوي",
-    focus: "الاحياء",
-    coverImage: "./images/04_biology.png"
-  },
-  {
-    id: "class-2",
-    dayLabel: "اليوم الثاني",
-    name: "اول ثانوي (1/5)",
-    focus: "البرمجة والتطبيقات التفاعلية",
-    coverImage: "./images/01_html_web_design.png"
-  },
-  {
-    id: "class-3",
-    dayLabel: "اليوم الأول",
-    name: "اول ثانوي (61)",
-    focus: "تقنية رقمية",
-    coverImage: "./images/01_html_web_design.png"
-  },
-  {
-    id: "class-4",
-    dayLabel: "اليوم الرابع",
-    name: "اول ثانوي (1/7)",
-    focus: "الكيمياء",
-    coverImage: "./images/02_chemistry.png"
-  },
-  {
-    id: "class-5",
-    dayLabel: "اليوم الخامس",
-    name: "اول ثانوي (1/8)",
-    focus: "الرياضة",
-    coverImage: "./images/class-5.png"
-  },
-  {
-    id: "class-6",
-    dayLabel: "اليوم السادس",
-    name: "اول ثانوي (1/9)",
-    focus: "الكيمياء",
-    coverImage: "./images/02_chemistry.png"
-  }
+  { id: "class-1", dayLabel: "اليوم الأول", name: "أول ثانوي (1/4)", focus: "الأحياء", coverImage: "./images/04_biology.png" },
+  { id: "class-2", dayLabel: "اليوم الثاني", name: "أول ثانوي (1/5)", focus: "البرمجة والتطبيقات التفاعلية", coverImage: "./images/01_html_web_design.png" },
+  { id: "class-3", dayLabel: "اليوم الثالث", name: "أول ثانوي (1/6)", focus: "تقنية رقمية", coverImage: "./images/01_html_web_design.png" },
+  { id: "class-4", dayLabel: "اليوم الرابع", name: "أول ثانوي (1/7)", focus: "الكيمياء", coverImage: "./images/class-4.png" },
+  { id: "class-5", dayLabel: "اليوم الخامس", name: "أول ثانوي (1/8)", focus: "الرياضة", coverImage: "./images/class-5.png" },
+  { id: "class-6", dayLabel: "اليوم السادس", name: "أول ثانوي (1/9)", focus: "الكيمياء", coverImage: "./images/class-6.png" }
 ];
 
 const SAMPLE_TITLES = [
@@ -69,6 +33,115 @@ const SAMPLE_TOOLS = [
   "Canva & Web",
   "محاكاة تفاعلية"
 ];
+
+// ========================================
+// عناصر الصفحة
+// ========================================
+
+let state = {
+  classes: DEFAULT_CLASSES,
+  projects: []
+};
+
+let view = "classes";
+let currentClassId = null;
+let searchText = "";
+
+const classesView = document.getElementById("classesView");
+const classDetailView = document.getElementById("classDetailView");
+const classesGrid = document.getElementById("classesGrid");
+const quickClassNav = document.getElementById("quickClassNav");
+const projectsGrid = document.getElementById("projectsGrid");
+const classSearchInput = document.getElementById("classSearchInput");
+
+// ========================================
+// حماية النصوص
+// ========================================
+
+function esc(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// ========================================
+// صورة بديلة عند عدم وجود الصورة
+// ========================================
+
+function fallbackSvg(title, badge) {
+  const t = String(title).slice(0, 28).replace(/[<>&"]/g, "");
+  const b = String(badge).slice(0, 22).replace(/[<>&"]/g, "");
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#4c2a85"/>
+        <stop offset="100%" stop-color="#2b8a88"/>
+      </linearGradient>
+    </defs>
+    <rect width="640" height="360" fill="url(#g)"/>
+    <text x="320" y="150" text-anchor="middle" fill="#e6f5f4" font-family="Tahoma" font-size="20" font-weight="bold">${b}</text>
+    <text x="320" y="200" text-anchor="middle" fill="#fff" font-family="Tahoma" font-size="22">${t}</text>
+  </svg>`;
+
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
+// ========================================
+// البحث التلقائي عن امتداد الصورة
+// ========================================
+
+// الامتدادات التي سيبحث عنها الموقع
+const IMAGE_EXTENSIONS = [
+  ".png",
+  ".jpg",
+  ".jpeg",
+  ".webp",
+  ".gif",
+  ".avif",
+  ".bmp",
+  ".svg"
+];
+
+// هذه الدالة تنتقل إلى الامتداد التالي عند فشل تحميل الصورة
+function tryNextImage(img) {
+  const base = img.dataset.base;
+  const currentIndex = Number(img.dataset.try || 0);
+  const fallback = img.dataset.fb;
+
+  if (currentIndex < IMAGE_EXTENSIONS.length) {
+    img.dataset.try = currentIndex + 1;
+    img.src = base + IMAGE_EXTENSIONS[currentIndex];
+  } else {
+    img.onerror = null;
+    img.src = fallback;
+  }
+}
+
+// تجهيز الصورة للعرض
+// يقبل المسار سواء كتب بامتداد أو دون امتداد
+function makeImageTag(src, alt, fallback) {
+  const cleanPath = String(src || "").replace(
+    /\.(png|jpg|jpeg|webp|gif|avif|bmp|svg)$/i,
+    ""
+  );
+
+  const base = cleanPath || "./images/placeholder";
+  const firstImage = base + ".png";
+
+  return `
+    <img
+      src="${esc(firstImage)}"
+      alt="${esc(alt)}"
+      data-base="${esc(base)}"
+      data-fb="${esc(fallback)}"
+      data-try="1"
+      onerror="tryNextImage(this)"
+    />
+  `;
+}
 
 // ========================================
 // تجهيز ثمانية مشاريع لكل فصل
@@ -116,8 +189,8 @@ function ensureEightProjectsPerClass(data) {
           student: `طالبة ${runningNumber} — ${cls.name}`,
           description: `مشروع تطبيقي ضمن ${cls.dayLabel} (${cls.name}) يركز على ${cls.focus}.`,
           tool: SAMPLE_TOOLS[(cIdx + slot - 1) % SAMPLE_TOOLS.length],
-          image: `./projects/${cls.id}/p${slot}.png`,
-          url: `./projects/${cls.id}/p${slot}/index.html`
+          image: `./images/${cls.id}/g${slot}`,
+          url: ""
         });
       }
 
@@ -126,145 +199,14 @@ function ensureEightProjectsPerClass(data) {
   });
 
   return {
+    ...data,
     classes: classesList,
     projects: finalProjects
   };
 }
 
 // ========================================
-// حالة المنصة
-// ========================================
-
-let state = ensureEightProjectsPerClass({
-  classes: DEFAULT_CLASSES,
-  projects: []
-});
-
-let view = "classes";
-let currentClassId = null;
-let searchText = "";
-
-// ========================================
-// عناصر الصفحة
-// ========================================
-
-const classesView = document.getElementById("classesView");
-const classDetailView = document.getElementById("classDetailView");
-const classesGrid = document.getElementById("classesGrid");
-const quickClassNav = document.getElementById("quickClassNav");
-const projectsGrid = document.getElementById("projectsGrid");
-const classSearchInput = document.getElementById("classSearchInput");
-
-// ========================================
-// حماية النصوص
-// ========================================
-
-function esc(s) {
-  return String(s ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-// ========================================
-// الصورة البديلة عند عدم وجود الصورة
-// ========================================
-
-function fallbackSvg(title, badge) {
-  const t = String(title).slice(0, 28).replace(/[<>&"]/g, "");
-  const b = String(badge).slice(0, 22).replace(/[<>&"]/g, "");
-
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg"
-         width="640" height="360"
-         viewBox="0 0 640 360">
-      <defs>
-        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#4c2a85"/>
-          <stop offset="100%" stop-color="#2b8a88"/>
-        </linearGradient>
-      </defs>
-
-      <rect width="640" height="360" fill="url(#g)"/>
-
-      <text x="320" y="150"
-            text-anchor="middle"
-            fill="#e6f5f4"
-            font-family="Tahoma, sans-serif"
-            font-size="20"
-            font-weight="bold">${b}</text>
-
-      <text x="320" y="200"
-            text-anchor="middle"
-            fill="#fff"
-            font-family="Tahoma, sans-serif"
-            font-size="22">${t}</text>
-    </svg>
-  `;
-
-  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
-}
-
-// ========================================
-// دعم الصور PNG و JPG و JPEG
-// ========================================
-
-function getImageCandidates(imagePath) {
-  const path = String(imagePath || "").trim();
-
-  if (!path || path.startsWith("data:")) {
-    return path ? [path] : [];
-  }
-
-  const cleanPath = path.replace(/[?#].*$/, "");
-  const suffix = path.slice(cleanPath.length);
-
-  const extensionMatch = cleanPath.match(/\.(png|jpe?g)$/i);
-
-  const basePath = cleanPath.replace(/\.(png|jpe?g)$/i, "");
-
-  const firstExtension = extensionMatch
-    ? extensionMatch[1].toLowerCase()
-    : "png";
-
-  const extensions = [
-    firstExtension,
-    ...["png", "jpg", "jpeg"].filter(
-      ext => ext !== firstExtension
-    )
-  ];
-
-  return extensions.map(
-    ext => `${basePath}.${ext}${suffix}`
-  );
-}
-
-// الانتقال إلى امتداد الصورة التالي عند فشل التحميل
-function nextImageFormat(img) {
-  const candidates = JSON.parse(
-    img.dataset.imageCandidates || "[]"
-  );
-
-  const nextIndex = Number(img.dataset.imageIndex || 0) + 1;
-
-  if (nextIndex < candidates.length) {
-    img.dataset.imageIndex = nextIndex;
-    img.src = candidates[nextIndex];
-    return;
-  }
-
-  // إذا لم توجد الصورة بأي صيغة
-  // يتم عرض الصورة البديلة
-  img.onerror = null;
-
-  if (img.dataset.fb) {
-    img.src = img.dataset.fb;
-  }
-}
-
-// ========================================
-// تحميل بيانات المعرض من JSON
+// تحميل بيانات المعرض
 // ========================================
 
 async function loadFromGalleryJson() {
@@ -276,18 +218,19 @@ async function loadFromGalleryJson() {
 
     if (res.ok) {
       const data = await res.json();
-
       state = ensureEightProjectsPerClass(data);
+    } else {
+      console.error("تعذر تحميل ملف بيانات المعرض.");
     }
   } catch (error) {
-    console.error("تعذر تحميل بيانات المعرض:", error);
+    console.error("حدث خطأ أثناء تحميل البيانات:", error);
   }
 
   render();
 }
 
 // ========================================
-// تحديد الشاشة المعروضة
+// عرض الصفحة
 // ========================================
 
 function render() {
@@ -308,44 +251,23 @@ function renderClasses() {
       p => p.classId === cls.id
     ).length;
 
-    const img = cls.coverImage || `./images/${cls.id}.png`;
-
-    const candidates = getImageCandidates(img);
-
+    const img = cls.coverImage || `./images/${cls.id}`;
     const fb = fallbackSvg(cls.name, cls.dayLabel);
 
     return `
       <article class="class-card">
-
         <div>
           <div class="class-thumb-wrap">
-
-            <img
-              src="${esc(candidates[0] || img)}"
-              alt="${esc(cls.name)}"
-              data-fb="${esc(fb)}"
-              data-image-candidates="${esc(JSON.stringify(candidates))}"
-              data-image-index="0"
-              onerror="nextImageFormat(this)"
-            />
-
+            ${makeImageTag(img, cls.name, fb)}
           </div>
 
           <div class="class-card-top">
-            <span class="day-pill">
-              ${esc(cls.dayLabel)}
-            </span>
-
-            <span class="count-pill">
-              ${count} مشاريع
-            </span>
+            <span class="day-pill">${esc(cls.dayLabel)}</span>
+            <span class="count-pill">${count} مشاريع</span>
           </div>
 
           <h3>${esc(cls.name)}</h3>
-
-          <p class="muted-text">
-            المسار: ${esc(cls.focus)}
-          </p>
+          <p class="muted-text">المسار: ${esc(cls.focus)}</p>
         </div>
 
         <button
@@ -353,16 +275,15 @@ function renderClasses() {
           class="btn btn-primary"
           data-open-class="${esc(cls.id)}"
         >
-          استعراض مشاريع الفصل (${count})
+          استعراض مشاريع ${esc(cls.name)} (${count})
         </button>
-
       </article>
     `;
   }).join("");
 }
 
 // ========================================
-// عرض تفاصيل الفصل ومشاريعه
+// عرض مشاريع الفصل
 // ========================================
 
 function renderDetail() {
@@ -372,7 +293,6 @@ function renderDetail() {
 
   if (!cls) return;
 
-  // أزرار التنقل بين الفصول
   quickClassNav.innerHTML = state.classes.map(c => `
     <button
       type="button"
@@ -383,7 +303,6 @@ function renderDetail() {
     </button>
   `).join("");
 
-  // معلومات الفصل
   document.getElementById("activeClassDay").textContent =
     cls.dayLabel;
 
@@ -393,65 +312,48 @@ function renderDetail() {
   document.getElementById("activeClassFocus").textContent =
     `المسار: ${cls.focus}`;
 
-  // البحث داخل المشاريع
   const q = searchText.trim().toLowerCase();
 
-  const list = state.projects.filter(p => {
-    const title = String(p.title || "").toLowerCase();
-    const student = String(p.student || "").toLowerCase();
-    const tool = String(p.tool || "").toLowerCase();
+  const list = state.projects.filter(p =>
+    p.classId === cls.id &&
+    (
+      !q ||
+      String(p.title || "").toLowerCase().includes(q) ||
+      String(p.student || "").toLowerCase().includes(q) ||
+      String(p.tool || "").toLowerCase().includes(q)
+    )
+  );
 
-    return (
-      p.classId === cls.id &&
-      (
-        !q ||
-        title.includes(q) ||
-        student.includes(q) ||
-        tool.includes(q)
-      )
-    );
-  });
-
-  // في حالة عدم وجود نتائج
   if (!list.length) {
     projectsGrid.innerHTML = `
       <div class="class-banner" style="grid-column:1/-1;">
-        <p class="muted-text">
-          لا توجد مشاريع مطابقة للبحث.
-        </p>
+        <p class="muted-text">لا توجد مشاريع مطابقة للبحث.</p>
       </div>
     `;
-
     return;
   }
 
-  // عرض بطاقات المشاريع
   projectsGrid.innerHTML = list.map(proj => {
-    const img =
-      proj.image ||
-      `./projects/${proj.classId}/p${proj.slotInClass}.png`;
+    const img = proj.image ||
+      `./images/${proj.classId}/g${proj.slotInClass}`;
 
-    const candidates = getImageCandidates(img);
+    const fb = fallbackSvg(proj.title, proj.className);
 
-    const fb = fallbackSvg(
-      proj.title,
-      proj.className
-    );
+    // إذا لم يتوفر رابط للمشروع لا يظهر زر فتح المشروع
+    const projectButton = proj.url
+      ? `<a
+          href="${esc(proj.url)}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >فتح المشروع</a>`
+      : `<span class="muted-text">رابط المشروع سيضاف لاحقًا</span>`;
 
     return `
       <article class="project-card">
 
         <div class="project-thumb-wrap">
-
-          <img
-            src="${esc(candidates[0] || img)}"
-            alt="${esc(proj.title)}"
-            data-fb="${esc(fb)}"
-            data-image-candidates="${esc(JSON.stringify(candidates))}"
-            data-image-index="0"
-            onerror="nextImageFormat(this)"
-          />
-
+          ${makeImageTag(img, proj.title, fb)}
         </div>
 
         <div class="project-body">
@@ -474,45 +376,33 @@ function renderDetail() {
           </p>
 
           <div class="project-actions">
-            <a
-              href="${esc(proj.url || "#")}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary"
-            >
-              فتح المشروع
-            </a>
+            ${projectButton}
           </div>
 
         </div>
-
       </article>
     `;
   }).join("");
 }
 
 // ========================================
-// العودة إلى قائمة الفصول
+// زر العودة إلى الفصول
 // ========================================
 
-document
-  .getElementById("backToClassesBtn")
-  .addEventListener("click", () => {
+document.getElementById("backToClassesBtn").addEventListener("click", () => {
+  view = "classes";
+  currentClassId = null;
+  searchText = "";
+  classSearchInput.value = "";
 
-    view = "classes";
-    currentClassId = null;
-    searchText = "";
+  classesView.classList.remove("hidden");
+  classDetailView.classList.add("hidden");
 
-    classSearchInput.value = "";
-
-    classesView.classList.remove("hidden");
-    classDetailView.classList.add("hidden");
-
-    render();
-  });
+  render();
+});
 
 // ========================================
-// فتح فصل عند الضغط على بطاقته
+// التنقل بين الفصول
 // ========================================
 
 document.addEventListener("click", e => {
@@ -520,11 +410,8 @@ document.addEventListener("click", e => {
 
   if (openBtn) {
     view = "detail";
-
     currentClassId = openBtn.dataset.openClass;
-
     searchText = "";
-
     classSearchInput.value = "";
 
     classesView.classList.add("hidden");
@@ -535,17 +422,16 @@ document.addEventListener("click", e => {
 });
 
 // ========================================
-// البحث عن المشاريع
+// البحث داخل مشاريع الفصل
 // ========================================
 
 classSearchInput.addEventListener("input", e => {
   searchText = e.target.value;
-
   renderDetail();
 });
 
 // ========================================
-// تشغيل المنصة
+// بدء تشغيل المعرض
 // ========================================
 
 loadFromGalleryJson();
