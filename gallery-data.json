@@ -44,7 +44,7 @@
     }
   ],
   "projects": [
-    { 
+    {
       "id": "proj-1",
       "number": 1,
       "classId": "class-1",
@@ -53,8 +53,9 @@
       "student": "المجموعة 1 — أول رابع (1/4)",
       "tool": "HTML / CSS / JS",
       "description": "مشروع تطبيقي للمجموعة 1 ضمن أول رابع (1/4) في مسار أحياء 🧬.",
-      "image": "./images/class8/g6.jpeg",
-    "url": "https://kaput-giant-v49k9.ship.place/"
+      
+      "image": "images/class4/g1.jpeg",
+      "url": "https://share.gemini.google/Ju6t2QTnpf9x"
     },
     {
       "id": "proj-2",
