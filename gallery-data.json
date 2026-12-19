@@ -225,14 +225,13 @@
   "description": "مشروع رقمي إبداعي من تنفيذ طالبات أول خامس.",
   "image": "./images/class5/g7.png",
   "url": "https://share.gemini.google/q22Gf6oo1WDj"
-},
-{
+},{
   "id": "proj-17",
   "number": 17,
   "classId": "class-3",
   "className": "أول سادس (1/6)",
   "title": "مشروع المجموعة 1 — أول سادس",
-  "student": "01-Jun",
+  "student": "دانه السماعيل، وصال القصيمي، شهد الحكيم، عايشه الغلاب، حلا البوسعيد، جمانه أبوخوه، خوله الموسى",
   "tool": "Gemini",
   "description": "مشروع تعليمي تفاعلي من تنفيذ طالبات أول سادس.",
   "image": "./images/class6/g1.jpeg",
