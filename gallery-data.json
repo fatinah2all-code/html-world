@@ -139,17 +139,17 @@
     "description": "مشروع تعليمي عن الطلائعيات",
     "image": "./images/class4/g8.jpeg",
     "url": "images/class4/الطلائعيات.html"
-  }
-,{
+},
+    {
   "id": "proj-9",
   "number": 9,
   "classId": "class-2",
   "className": "أول خامس (1/5)",
   "title": "مشروع المجموعة 1 — أول خامس",
-  "student": "المجموعة 1 — أول خامس (1/5)",
+  "student": "ريما ال ورقش، عزيزه ال عاطف، ميار الجذمي، نوره السيف، حوراء الجبر، جنا الجميعه",
   "tool": "Gemini",
-  "description": "مشروع رقمي إبداعي من تنفيذ طالبات أول خامس.",
-  "image": "./images/class5/g1.png",
+  "description": "مشروع المجموعة الأولى في أول خامس.",
+  "image": "./images/class5/g1.jpeg",
   "url": "https://share.gemini.google/lldl6NHwMH1G"
 },
 {
