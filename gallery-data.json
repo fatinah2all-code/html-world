@@ -55,7 +55,7 @@
     "tool": "Gemini",
     "description": "مشروع تعليمي تفاعلي عن الرخويات.",
     "image": "./images/class4/g1.jpeg",
-    "url": "https://share.gemini.google/Ju6t2QTnpf9x"
+    "url": "https://share.gemini.google/Ju6t2QTnpf9x",
   },
   {
     "id": "proj-2",
@@ -67,7 +67,7 @@
     "tool": "Gemini",
     "description": "مشروع تعليمي تفاعلي عن خصائص الحيوانات.",
     "image": "./images/class4/g2.jpeg",
-    "url": "https://share.gemini.google/lyibI4lCyrFr"
+    "url": "https://share.gemini.google/lyibI4lCyrFr",
   },
   {
     "id": "proj-3",
@@ -79,7 +79,7 @@
     "tool": "Gemini",
     "description": "مشروع تعليمي تفاعلي عن مستويات التصنيف.",
     "image": "./images/class4/g3.jpeg",
-    "url": "https://gemini.google.com/share/9da9b01bed3ff8dd6a0e3966c52e0aec?skid=84c49d2a-835c-4f4b-85e9-2f7b04f23a89"
+    "url": "https://gemini.google.com/share/9da9b01bed3ff8dd6a0e3966c52e0aec?skid=84c49d2a-835c-4f4b-85e9-2f7b04f23a89",
   },
   {
     "id": "proj-4",
@@ -91,7 +91,7 @@
     "tool": "Gemini",
     "description": "مشروع تعليمي عن الطلائعيات.",
     "image": "./images/class4/g4.jpeg",
-    "url": ""
+    "url": "",
   },
   {
     "id": "proj-5",
@@ -103,7 +103,7 @@
     "tool": "Gemini",
     "description": "منصة تفاعلية تعليمية في الأحياء.",
     "image": "./images/class4/g5.jpeg",
-    "url": "https://share.google/aimode/gW3ymaDb9L3Dee2KC"
+    "url": "https://share.google/aimode/gW3ymaDb9L3Dee2KC",
   },
   {
     "id": "proj-6",
@@ -115,7 +115,7 @@
     "tool": "Gemini",
     "description": "لعبة تعليمية تفاعلية بنمط غرفة الهروب.",
     "image": "./images/class4/g6.jpeg",
-    "url": "https://share.gemini.google/3akQraNBJfeY"
+    "url": "https://share.gemini.google/3akQraNBJfeY",
   },
   {
     "id": "proj-7",
@@ -127,7 +127,7 @@
     "tool": "Google Sites",
     "description": "مشروع تعليمي تفاعلي عن الطلائعيات.",
     "image": "./images/class4/g7.jpeg",
-    "url": "https://sites.google.com/u/0/d/1blF2mDBsHY-YC4zySrm2disRnrRlKqc0/preview"
+    "url": "https://sites.google.com/u/0/d/1blF2mDBsHY-YC4zySrm2disRnrRlKqc0/preview",
   },
   {
     "id": "proj-8",
@@ -139,7 +139,7 @@
     "tool": "Gemini",
     "description": "مشروع رقمي من تنفيذ مجموعة جوان الحويل.",
     "image": "./images/class4/g8.jpeg",
-    "url": "https://share.google/aimode/gW3ymaDb9L3Dee2KC"
+    "url": "https://share.google/aimode/gW3ymaDb9L3Dee2KC",
   }
 
 ,{
@@ -238,67 +238,54 @@
   "image": "./images/class5/g8.png",
   "url": "https://share.gemini.google/340Kd6AuN1r6"
 },
-{
-  "id": "proj-17",
-  "number": 17,
-  "classId": "class-3",
-  "className": "أول سادس (1/6)",
-  "title": "مشروع المجموعة الأولى",
-  "student": "01-Jun",
-  "tool": "Gemini",
-  "description": "مشروع المجموعة الأولى.",
-  "image": "./images/class6/g1.jpeg",
-  "url": "https://gemini.google.com/share/84d34a92aa7fb05311d7e8011f10e639?hl=en-GB"
-},
-{
-  "id": "proj-18",
-  "number": 18,
-  "classId": "class-3",
-  "className": "أول سادس (1/6)",
-  "title": "مشروع المجموعة الثانية",
-  "student": "",
-  "tool": "Gemini",
-  "description": "مشروع المجموعة الثانية.",
-  "image": "./images/class6/g2.jpeg",
-  "url": ""
-},
-{
-  "id": "proj-19",
-  "number": 19,
-  "classId": "class-3",
-  "className": "أول سادس (1/6)",
-  "title": "مشروع المجموعة الثالثة",
-  "student": "حوراء الدخيل، شادن الحربي، خوله الصقر، وسن الشراري، الحوراء السعيد، فوزيه المريضي",
-  "tool": "Gemini",
-  "description": "مشروع المجموعة الثالثة.",
-  "image": "./images/class6/g3.jpeg",
-  "url": "https://share.gemini.google/48JDFzxmzVPw"
-},
-{
-  "id": "proj-20",
-  "number": 20,
-  "classId": "class-3",
-  "className": "أول سادس (1/6)",
-  "title": "مشروع المجموعة الرابعة",
-  "student": "ريهام الرشيدي، غدير الدالوي، شما العطوي، شهد الدوى، نوره الحقيلي، فاطمه المحيسن، سجى المطوع، حوراء الدخيل",
-  "tool": "Gemini",
-  "description": "مشروع المجموعة الرابعة.",
-  "image": "./images/class6/g4.jpeg",
-  "url": "https://share.gemini.google/2VifowxjAHFe"
-},
-{
-  "id": "proj-21",
-  "number": 21,
-  "classId": "class-3",
-  "className": "أول سادس (1/6)",
-  "title": "مشروع المجموعة الخامسة",
-  "student": "الجوهره الشويهين، بنين البن سعد، مزون شراحيلي، منيره العبد الكريم، غلا الحسين، جنان الجميعي",
-  "tool": "Gemini",
-  "description": "مشروع المجموعة الخامسة.",
-  "image": "./images/class6/g5.jpeg",
-  "url": "https://share.gemini.google/UPtwdBvf6gG8",
-}
-,
+    {
+      "id": "proj-20",
+      "number": 20,
+      "classId": "class-3",
+      "className": "أول سادس (1/6)",
+      "title": "مشروع المجموعة 4 — أول سادس",
+      "student": "المجموعة 4 — أول سادس (1/6)",
+      "tool": "HTML / CSS / JS",
+      "description": "مشروع تطبيقي للمجموعة 4 ضمن أول سادس (1/6) في مسار حاسب 💻.",
+      "image": "./projects/class6/g4.png",
+      "url": "./projects/class6/project/g4/index.html"
+    },
+    {
+      "id": "proj-21",
+      "number": 21,
+      "classId": "class-3",
+      "className": "أول سادس (1/6)",
+      "title": "مشروع المجموعة 5 — أول سادس",
+      "student": "المجموعة 5 — أول سادس (1/6)",
+      "tool": "MIT App Inventor",
+      "description": "مشروع تطبيقي للمجموعة 5 ضمن أول سادس (1/6) في مسار حاسب 💻.",
+      "image": "./projects/class6/g5.png",
+      "url": "./projects/class6/project/g5/index.html"
+    },
+    {
+      "id": "proj-22",
+      "number": 22,
+      "classId": "class-3",
+      "className": "أول سادس (1/6)",
+      "title": "مشروع المجموعة 6 — أول سادس",
+      "student": "المجموعة 6 — أول سادس (1/6)",
+      "tool": "Tinkercad",
+      "description": "مشروع تطبيقي للمجموعة 6 ضمن أول سادس (1/6) في مسار حاسب 💻.",
+      "image": "./projects/class6/g6.png",
+      "url": "./projects/class6/project/g6/index.html"
+    },
+    {
+      "id": "proj-23",
+      "number": 23,
+      "classId": "class-3",
+      "className": "أول سادس (1/6)",
+      "title": "مشروع المجموعة 7 — أول سادس",
+      "student": "المجموعة 7 — أول سادس (1/6)",
+      "tool": "SPIKE Prime",
+      "description": "مشروع تطبيقي للمجموعة 7 ضمن أول سادس (1/6) في مسار حاسب 💻.",
+      "image": "./projects/class6/g7.png",
+      "url": "./projects/class6/project/g7/index.html"
+    },
     {
       "id": "proj-24",
       "number": 24,
