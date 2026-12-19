@@ -390,7 +390,7 @@
       "image": "images/class7/g8.jpeg",
       "url": ""
     },
-    {
+  {
     "id": "proj-33",
     "number": 33,
     "classId": "class-5",
@@ -399,7 +399,7 @@
     "student": "جوانا علي كاسب، الجوري الغانم، فاطمه الخطام، فاطمه الثواب، فاطمه البوخضر، فاطمه الكنين، فاطمه البوحسن، نباته النقي",
     "tool": "Gemini",
     "description": "مشروع المجموعة الأولى",
-    "image": "./images/class8/g1.png",
+    "image": "./images/class8/g1.jpeg",
     "url": "https://share.gemini.google/kVT3CMztFcSa"
   },
   {
@@ -411,7 +411,7 @@
     "student": "لمى المحيسن، ريتاج المدرهم، أطياب الحمد، منيرة العبود",
     "tool": "Gemini",
     "description": "لعبة تعليمية عن كرة الطائرة",
-    "image": "./images/class8/g2.png",
+    "image": "./images/class8/g2.jpeg",
     "url": "https://share.gemini.google/I6QYHHDRzfGM"
   },
   {
@@ -421,9 +421,9 @@
     "className": "أول ثامن (1/8)",
     "title": "مشروع المجموعة الثالثة",
     "student": "",
-    "tool": "غير محدد",
+    "tool": "",
     "description": "",
-    "image": "./images/class8/g3.png",
+    "image": "./images/class8/g3.jpeg",
     "url": ""
   },
   {
@@ -435,7 +435,7 @@
     "student": "",
     "tool": "Gemini",
     "description": "لعبة تعليمية عن كرة الطاولة",
-    "image": "./images/class8/g4.png",
+    "image": "./images/class8/g4.jpeg",
     "url": "https://share.gemini.google/Y6AnMgl6RYuS"
   },
   {
@@ -447,7 +447,7 @@
     "student": "صباح عبدالله، فجر خالد، مريم الزويد، العنود الزويد، نور الصقر، لمى العريك",
     "tool": "Gemini",
     "description": "مشروع المجموعة الخامسة",
-    "image": "./images/class8/g5.png",
+    "image": "./images/class8/g5.jpeg",
     "url": "https://gemini.google.com/share/ec061ffd5d0730ee936d32b06299ba0c?skid=070de44a-44a0-4992-b010-773caac4ea2f"
   },
   {
@@ -459,7 +459,7 @@
     "student": "",
     "tool": "Ship",
     "description": "لعبة تعليمية عن كرة القدم",
-    "image": "./images/class8/g6.png",
+    "image": "./images/class8/g6.jpeg",
     "url": "https://kaput-giant-v49k9.ship.place/"
   },
   {
@@ -471,7 +471,7 @@
     "student": "",
     "tool": "Gemini",
     "description": "مشروع في المهارات الرقمية",
-    "image": "./images/class8/g7.png",
+    "image": "./images/class8/g7.jpeg",
     "url": "https://share.gemini.google/Y6AnMgl6RYuS"
   },
   {
@@ -481,11 +481,11 @@
     "className": "أول ثامن (1/8)",
     "title": "مشروع المجموعة الثامنة",
     "student": "",
-    "tool": "غير محدد",
+    "tool": "",
     "description": "",
-    "image": "./images/class8/g8.png",
+    "image": "./images/class8/g8.jpeg",
     "url": ""
-    },
+  }
 
     {
       "id": "proj-41",
