@@ -55,7 +55,7 @@
     "tool": "Gemini",
     "description": "مشروع تعليمي تفاعلي عن الرخويات.",
     "image": "./images/class4/g1.jpeg",
-    "url": "https://share.gemini.google/Ju6t2QTnpf9x"
+    "url": "https://share.gemini.google/Ju6t2QTnpf9x",
   },
   {
     "id": "proj-2",
@@ -67,7 +67,7 @@
     "tool": "Gemini",
     "description": "مشروع تعليمي تفاعلي عن خصائص الحيوانات.",
     "image": "./images/class4/g2.jpeg",
-    "url": "https://share.gemini.google/lyibI4lCyrFr"
+    "url": "https://share.gemini.google/lyibI4lCyrFr",
   },
   {
     "id": "proj-3",
@@ -79,7 +79,7 @@
     "tool": "Gemini",
     "description": "مشروع تعليمي تفاعلي عن مستويات التصنيف.",
     "image": "./images/class4/g3.jpeg",
-    "url": "https://gemini.google.com/share/9da9b01bed3ff8dd6a0e3966c52e0aec?skid=84c49d2a-835c-4f4b-85e9-2f7b04f23a89"
+    "url": "https://gemini.google.com/share/9da9b01bed3ff8dd6a0e3966c52e0aec?skid=84c49d2a-835c-4f4b-85e9-2f7b04f23a89",
   },
   {
     "id": "proj-4",
@@ -91,7 +91,7 @@
     "tool": "Gemini",
     "description": "مشروع تعليمي عن الطلائعيات.",
     "image": "./images/class4/g4.jpeg",
-    "url": ""
+    "url": "",
   },
   {
     "id": "proj-5",
@@ -103,7 +103,7 @@
     "tool": "Gemini",
     "description": "منصة تفاعلية تعليمية في الأحياء.",
     "image": "./images/class4/g5.jpeg",
-    "url": "https://share.google/aimode/gW3ymaDb9L3Dee2KC"
+    "url": "https://share.google/aimode/gW3ymaDb9L3Dee2KC",
   },
   {
     "id": "proj-6",
@@ -115,7 +115,7 @@
     "tool": "Gemini",
     "description": "لعبة تعليمية تفاعلية بنمط غرفة الهروب.",
     "image": "./images/class4/g6.jpeg",
-    "url": "https://share.gemini.google/3akQraNBJfeY"
+    "url": "https://share.gemini.google/3akQraNBJfeY",
   },
   {
     "id": "proj-7",
@@ -127,7 +127,7 @@
     "tool": "Google Sites",
     "description": "مشروع تعليمي تفاعلي عن الطلائعيات.",
     "image": "./images/class4/g7.jpeg",
-    "url": "https://sites.google.com/u/0/d/1blF2mDBsHY-YC4zySrm2disRnrRlKqc0/preview"
+    "url": "https://sites.google.com/u/0/d/1blF2mDBsHY-YC4zySrm2disRnrRlKqc0/preview",
   },
   {
     "id": "proj-8",
@@ -139,7 +139,7 @@
     "tool": "Gemini",
     "description": "مشروع رقمي من تنفيذ مجموعة جوان الحويل.",
     "image": "./images/class4/g8.jpeg",
-    "url": "https://share.google/aimode/gW3ymaDb9L3Dee2KC"
+    "url": "https://share.google/aimode/gW3ymaDb9L3Dee2KC",
   }
 
 ,{
