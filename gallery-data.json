@@ -89,8 +89,9 @@
       "student": "المجموعة 4 — أول رابع (1/4)",
       "tool": "SPIKE Prime",
       "description": "مشروع تطبيقي للمجموعة 4 ضمن أول رابع (1/4) في مسار أحياء 🧬.",
-      "image": "./projects/class4/g4.png",
-      "url": "./projects/class4/project/g4/index.html"
+
+  "image": "./projects/class4/g8.png",
+  "url": "./projects/class4/project/g8/index.html"
     },
     {
       "id": "proj-5",
