@@ -117,30 +117,29 @@
       "url": "./projects/class4/project/g6/index.html"
     },
     {
-  "id": "proj-7",
-  "number": 7,
-  "classId": "class-1",
-  "className": "أول رابع (1/4)",
-  "title": "مشروع المجموعة 7 — أول رابع",
-  "student": "جوان الحويل، ليان العلي، ريفال الدوسري",
-  "tool": "MIT App Inventor",
-  "description": "مشروع تطبيقي للمجموعة 7 ضمن أول رابع (1/4) في مسار أحياء 🧬.",
-  "image": "./projects/class4/g7.png",
-  "url": "./projects/class4/project/g7/index.html"
-},
-{
-  "id": "proj-8",
-  "number": 8,
-  "classId": "class-1",
-  "className": "أول رابع (1/4)",
-  "title": "مشروع المجموعة 8 — أول رابع",
-  "student": "فاطمة الغويدري، نورة الدوسري، زينب اليوسف، سارة الدوسري، شادن الوسمي، نورة المري",
-  "tool": "Tinkercad",
-  "description": "مشروع تطبيقي للمجموعة 8 ضمن أول رابع (1/4) في مسار أحياء 🧬.",
-  "image": "./projects/class4/g8.png",
-  "url": "./projects/class4/project/g8/index.html"
-}
-    ,{
+      "id": "proj-7",
+      "number": 7,
+      "classId": "class-1",
+      "className": "أول رابع (1/4)",
+      "title": "مشروع المجموعة 7 — أول رابع",
+      "student": "المجموعة 7 — أول رابع (1/4)",
+      "tool": "MIT App Inventor",
+      "description": "مشروع تطبيقي للمجموعة 7 ضمن أول رابع (1/4) في مسار أحياء 🧬.",
+      "image": "./projects/class4/g7.png",
+      "url": "./projects/class4/project/g7/index.html"
+    },
+    {
+      "id": "proj-8",
+      "number": 8,
+      "classId": "class-1",
+      "className": "أول رابع (1/4)",
+      "title": "مشروع المجموعة 8 — أول رابع",
+      "student": "المجموعة 8 — أول رابع (1/4)",
+      "tool": "Tinkercad",
+      "description": "مشروع تطبيقي للمجموعة 8 ضمن أول رابع (1/4) في مسار أحياء 🧬.",
+      "image": "./projects/class4/g8.png",
+      "url": "./projects/class4/project/g8/index.html"
+    },{
   "id": "proj-9",
   "number": 9,
   "classId": "class-2",
@@ -486,7 +485,7 @@
     "description": "",
     "image": "./images/class8/g8.jpeg",
     "url": ""
-  }
+   },
 
     {
       "id": "proj-41",
