@@ -225,7 +225,21 @@
   "description": "مشروع رقمي إبداعي من تنفيذ طالبات أول خامس.",
   "image": "./images/class5/g7.png",
   "url": "https://share.gemini.google/q22Gf6oo1WDj"
-},{
+},
+{
+  "id": "proj-16",
+  "number": 16,
+  "classId": "class-2",
+  "className": "أول خامس (1/5)",
+  "title": "مشروع المجموعة 8 — أول خامس",
+  "student": "ريماس",
+  "tool": "Gemini",
+  "description": "مشروع رقمي إبداعي من تنفيذ طالبات أول خامس.",
+  "image": "./images/class5/g8.png",
+  "url": "https://share.gemini.google/340Kd6AuN1r6"
+},
+
+    {
   "id": "proj-17",
   "number": 17,
   "classId": "class-3",
