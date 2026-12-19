@@ -485,7 +485,7 @@
     "description": "",
     "image": "./images/class8/g8.jpeg",
     "url": ""
-   },
+    },
 
     {
       "id": "proj-41",
@@ -579,10 +579,9 @@
       "className": "أول تاسع (1/9)",
       "title": "مشروع المجموعة 8 — أول تاسع",
       "student": "المجموعة 8 — أول تاسع (1/9)",
-"tool": "HTML, CSS, JavaScript",
+      "tool": "HTML, CSS, JavaScript",
       "description": "مشروع تطبيقي للمجموعة 8 ضمن أول تاسع (1/9) في مسار كيمياء 🧪.",
-
-   "image": "./images/class9/g6.jpeg",
+      "image": "./images/class9/g6.jpeg",
       "url": "https://canva.link/xrupdq3oiqxil8k"
     }
 
